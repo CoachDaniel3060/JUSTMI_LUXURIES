@@ -7,7 +7,7 @@
 (() => {
     "use strict";
 
-    const TRACKING_API_URL = "http://localhost:5000/api/orders/track";
+    const TRACKING_API_URL = "https://justmi-luxuries-backend.onrender.com/api/orders/track";
     const CURRENCY = "NGN";
     const TIME_ZONE = "Africa/Lagos";
 

@@ -22,7 +22,7 @@
     // ========================================================
 
     const API_BASE =
-        window.JUSTMI_API_BASE || "http://localhost:5000/api";
+        window.JUSTMI_API_BASE || "https://justmi-luxuries-backend.onrender.com/api";
 
     const AUTH_API = `${API_BASE}/customer/auth`;
     const ORDERS_API = `${API_BASE}/orders`;
