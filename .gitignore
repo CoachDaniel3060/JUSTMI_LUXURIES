@@ -1,0 +1,24 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+
+# Dependencies
+node_modules/
+backend/node_modules/
+
+# Editor settings
+.vscode/
+
+# Backups and archives
+OLD WEBSITE BACKUP/
+*.zip
+*.zip.zip
+admin-backup.css
+script-backup.js
+
+# Logs
+*.log
+npm-debug.log*

@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JUSTMI LUXURIES | Admin Dashboard</title>
+    <meta name="theme-color" content="#101010">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-mark">JM</div>
+            <div>
+                <h2>JUSTMI</h2>
+                <span>LUXURIES ADMIN</span>
+            </div>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-section="overview"><span>⌂</span> Overview</button>
+            <button class="nav-item" data-section="analytics"><span>▥</span> Analytics</button>
+            <button class="nav-item" data-section="business"><span>◈</span> Business Tracker</button>
+            <button class="nav-item" data-section="products"><span>◇</span> Products</button>
+            <button class="nav-item" data-section="categories"><span>▦</span> Categories</button>
+            <button class="nav-item" data-section="orders"><span>▤</span> Orders</button>
+            <button class="nav-item" data-section="customers"><span>♙</span> Customers</button>
+            <button class="nav-item" data-section="messages"><span>✉</span> Customer Messages</button>
+            <button class="nav-item" data-section="reviews"><span>☆</span> Reviews</button>
+            <button class="nav-item" data-section="inventory"><span>▣</span> Inventory</button>
+            <button class="nav-item" data-section="records"><span>▧</span> Business Records</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="nav-item" data-section="settings"><span>⚙</span> Settings</button>
+            <button class="nav-item logout-button" id="logoutButton"><span>⇥</span> Logout</button>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="admin-main">
+
+        <header class="admin-header">
+            <div>
+                <p class="header-eyebrow">JUSTMI LUXURIES MANAGEMENT</p>
+                <h1 id="pageTitle">Dashboard Overview</h1>
+                <p class="header-subtitle">Manage your store, customers and business operations.</p>
+            </div>
+
+            <div class="admin-user">
+                <div class="user-avatar">JM</div>
+                <div>
+                    <strong id="adminName">Administrator</strong>
+                    <span id="adminEmail">Admin account</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="admin-content">
+
+            <!-- OVERVIEW -->
+            <section class="admin-section active" id="overview">
+                <div class="section-heading">
+                    <div>
+                        <h2>Store Overview</h2>
+                        <p>A quick view of your store's current activity.</p>
+                    </div>
+                    <button class="btn btn-outline" data-refresh-dashboard>↻ Refresh</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Products</span>
+                        <strong id="productsStat">0</strong>
+                        <span class="stat-note">Products in your store</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Categories</span>
+                        <strong id="categoriesStat">0</strong>
+                        <span class="stat-note">Store categories</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Customers</span>
+                        <strong id="customersStat">0</strong>
+                        <span class="stat-note">Registered customers</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Total Orders</span>
+                        <strong id="ordersStat">0</strong>
+                        <span class="stat-note">Orders received</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Customer Reviews</span>
+                        <strong id="reviewsStat">0</strong>
+                        <span class="stat-note">Reviews submitted</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Total Order Value</span>
+                        <strong id="orderValueStat">₦0.00</strong>
+                        <span class="stat-note">Recorded order value</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Recent Orders</h3>
+                                <p>Your latest customer orders</p>
+                            </div>
+                            <button class="btn btn-outline" data-go-section="orders">View Orders</button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order</th>
+                                        <th>Customer</th>
+                                        <th>Amount</th>
+                                        <th>Payment</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentOrdersTableBody">
+                                    <tr><td colspan="6" class="empty-state">Loading orders...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>System Status</h3>
+                                <p>Connection health</p>
+                            </div>
+                        </div>
+                        <div class="system-status">
+                            <div><span>Backend API</span><strong id="apiStatus">Checking...</strong></div>
+                            <div><span>Neon Database</span><strong id="databaseStatus">Checking...</strong></div>
+                        </div>
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Quick Actions</h3>
+                                <p>Frequently used tools</p>
+                            </div>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="quick-action" data-go-section="products">
+                                <span>＋</span><strong>Manage Products</strong><small>Add or update products</small>
+                            </button>
+                            <button class="quick-action" data-go-section="orders">
+                                <span>▤</span><strong>Manage Orders</strong><small>Review customer orders</small>
+                            </button>
+                            <button class="quick-action" data-go-section="messages">
+                                <span>✉</span><strong>Messages</strong><small>Reply to customers</small>
+                            </button>
+                            <button class="quick-action" data-go-section="business">
+                                <span>◈</span><strong>Business Tracker</strong><small>Review sales performance</small>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ANALYTICS -->
+            <section class="admin-section" id="analytics">
+                <div class="section-heading">
+                    <div>
+                        <h2>Business Analytics</h2>
+                        <p>Sales and order performance from your database.</p>
+                    </div>
+                    <button class="btn btn-outline" data-refresh-section="analytics">↻ Refresh</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card"><span class="stat-label">Paid Revenue</span><strong id="paidRevenueStat">₦0.00</strong></div>
+                    <div class="stat-card"><span class="stat-label">Pending Orders</span><strong id="pendingOrdersStat">0</strong></div>
+                    <div class="stat-card"><span class="stat-label">Average Order Value</span><strong id="averageOrderStat">₦0.00</strong></div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-panel">
+                        <h3>Order Status</h3>
+                        <div class="analytics-content" id="orderAnalytics">Loading...</div>
+                    </div>
+                    <div class="dashboard-panel">
+                        <h3>Payment Status</h3>
+                        <div class="analytics-content" id="paymentAnalytics">Loading...</div>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <div class="panel-heading"><h3>Best-Selling Products</h3></div>
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead><tr><th>Product</th><th>Units Sold</th><th>Sales Value</th></tr></thead>
+                            <tbody id="topProductsTableBody"><tr><td colspan="3">Loading...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BUSINESS TRACKER -->
+            <section class="admin-section" id="business">
+                <div class="section-heading">
+                    <div>
+                        <h2>Business Tracker</h2>
+                        <p>Monitor sales, orders, payments and products sold.</p>
+                    </div>
+                    <button class="btn btn-outline" id="businessPrintButton">Print Report</button>
+                </div>
+
+                <div class="form-card">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="businessPeriod">Reporting Period</label>
+                            <select id="businessPeriod">
+                                <option value="daily">Today</option>
+                                <option value="weekly">This Week</option>
+                                <option value="monthly" selected>This Month</option>
+                                <option value="yearly">This Year</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button class="btn btn-primary" id="loadBusinessReportButton">Generate Report</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="businessReportPrintArea">
+                    <div class="stats-grid">
+                        <div class="stat-card"><span class="stat-label">Sales Revenue</span><strong id="businessRevenue">₦0.00</strong><span class="stat-note">Total recorded sales</span></div>
+                        <div class="stat-card"><span class="stat-label">Paid Revenue</span><strong id="businessPaidRevenue">₦0.00</strong><span class="stat-note">Payments received</span></div>
+                        <div class="stat-card"><span class="stat-label">Orders</span><strong id="businessOrders">0</strong><span class="stat-note">Orders in this period</span></div>
+                        <div class="stat-card"><span class="stat-label">Paid Orders</span><strong id="businessPaidOrders">0</strong><span class="stat-note">Paid orders</span></div>
+                        <div class="stat-card"><span class="stat-label">Pending Orders</span><strong id="businessPendingOrders">0</strong><span class="stat-note">Awaiting completion/payment</span></div>
+                        <div class="stat-card"><span class="stat-label">Units Sold</span><strong id="businessUnitsSold">0</strong><span class="stat-note">Total item quantity</span></div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="dashboard-panel">
+                            <h3>Sales Activity</h3>
+                            <div class="analytics-content" id="businessSalesList">Generate a report to view sales activity.</div>
+                        </div>
+                        <div class="dashboard-panel">
+                            <h3>Payment Breakdown</h3>
+                            <div class="analytics-content" id="businessPaymentsList">Generate a report to view payments.</div>
+                        </div>
+                    </div>
+
+                    <div class="table-card">
+                        <div class="panel-heading"><h3>Top Products in Selected Period</h3></div>
+                        <div class="table-wrapper">
+                            <table class="admin-table">
+                                <thead><tr><th>Product</th><th>Units Sold</th><th>Sales Revenue</th></tr></thead>
+                                <tbody id="businessProductsTableBody"><tr><td colspan="3">Generate a report to view products.</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PRODUCTS -->
+            <section class="admin-section" id="products">
+                <div class="section-heading">
+                    <div><h2>Product Management</h2><p>Add, edit and manage your store products.</p></div>
+                    <button class="btn btn-primary" id="addProductButton">＋ Add Product</button>
+                </div>
+
+                <div class="message-box" id="productsMessage"></div>
+
+                <div class="form-card" id="productForm" hidden>
+                    <h3 id="productFormTitle">Add New Product</h3>
+                    <form id="productFormElement">
+                        <input type="hidden" id="productId">
+                        <div class="form-grid">
+                            <div class="form-group"><label for="productName">Product Name</label><input id="productName" required></div>
+                            <div class="form-group"><label for="productPrice">Price (₦)</label><input id="productPrice" type="number" min="0" step="0.01" required></div>
+                            <div class="form-group"><label for="productCategory">Category</label><select id="productCategory" required><option value="">Select a category</option></select></div>
+                            <div class="form-group"><label for="productStock">Stock Quantity</label><input id="productStock" type="number" min="0" value="0" required></div>
+                            <div class="form-group full-width">
+                                <label for="productImageFile">Product Image</label>
+                                <input id="productImageFile" type="file" accept="image/*">
+                                <p class="form-hint" id="productImageStatus">Choose an image to upload.</p>
+                                <input type="hidden" id="productImageUrl">
+                                <div class="image-preview-container" id="productImagePreviewContainer" hidden><img id="productImagePreview" alt="Product preview"></div>
+                            </div>
+                            <div class="form-group full-width"><label for="productDescription">Description</label><textarea id="productDescription"></textarea></div>
+                        </div>
+                        <div class="form-options">
+                            <label><input type="checkbox" id="productFeatured"> Featured Product</label>
+                            <label><input type="checkbox" id="productActive" checked> Active Product</label>
+                        </div>
+                        <div class="message-box" id="productFormMessage"></div>
+                        <div class="form-actions">
+                            <button class="btn btn-primary" type="submit" id="saveProductButton">Save Product</button>
+                            <button class="btn btn-outline" type="button" id="cancelProductButton">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Featured</th><th>Actions</th></tr></thead>
+                            <tbody id="productsTableBody"><tr><td colspan="7">Loading products...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CATEGORIES -->
+            <section class="admin-section" id="categories">
+                <div class="section-heading"><div><h2>Category Management</h2><p>Organise your product collections.</p></div></div>
+                <div class="message-box" id="categoryMessage"></div>
+                <div class="form-card">
+                    <h3 id="categoryFormTitle">Add Category</h3>
+                    <form id="categoryForm">
+                        <input type="hidden" id="categoryId">
+                        <div class="form-group"><label for="categoryName">Category Name</label><input id="categoryName" required placeholder="Enter category name"></div>
+                        <div class="form-actions">
+                            <button class="btn btn-primary" type="submit" id="categorySubmitBtn">Save Category</button>
+                            <button class="btn btn-outline" type="button" id="cancelCategoryEdit" hidden>Cancel Edit</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="table-card">
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead><tr><th>Category</th><th>Products</th><th>Actions</th></tr></thead>
+                            <tbody id="categoryTableBody"><tr><td colspan="3">Loading categories...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ORDERS -->
+            <section class="admin-section" id="orders">
+                <div class="section-heading"><div><h2>Order Management</h2><p>Review orders and update fulfilment information.</p></div><button class="btn btn-outline" data-refresh-section="orders">↻ Refresh</button></div>
+                <div class="message-box" id="ordersMessage"></div>
+                <div class="table-card">
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+                            <tbody id="ordersTableBody"><tr><td colspan="7">Loading orders...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="form-card" id="orderDetailsPanel" hidden>
+                    <div class="panel-heading"><div><h3>Order Details</h3><p id="orderDetailsSubtitle"></p></div><button class="btn btn-outline" id="closeOrderDetailsButton">Close</button></div>
+                    <div id="orderDetailsContent"></div>
+                    <form id="orderUpdateForm">
+                        <input type="hidden" id="selectedOrderId">
+                        <div class="form-grid">
+                            <div class="form-group"><label for="orderStatusSelect">Order Status</label><select id="orderStatusSelect"><option value="pending">Pending</option><option value="processing">Processing</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></div>
+                            <div class="form-group"><label for="paymentStatusSelect">Payment Status</label><select id="paymentStatusSelect"><option value="pending">Pending</option><option value="paid">Paid</option><option value="failed">Failed</option><option value="refunded">Refunded</option></select></div>
+                            <div class="form-group"><label for="trackingNumber">Tracking Number</label><input id="trackingNumber"></div>
+                            <div class="form-group"><label for="deliveryNote">Delivery Note</label><input id="deliveryNote"></div>
+                        </div>
+                        <div class="message-box" id="orderUpdateMessage"></div>
+                        <button class="btn btn-primary" type="submit" id="saveOrderButton">Update Order</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- CUSTOMERS -->
+            <section class="admin-section" id="customers">
+                <div class="section-heading"><div><h2>Customer Management</h2><p>View registered customer information and order history.</p></div><button class="btn btn-outline" data-refresh-section="customers">↻ Refresh</button></div>
+                <div class="message-box" id="customersMessage"></div>
+                <div class="table-card">
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Orders</th><th>Total Spent</th><th>Joined</th></tr></thead>
+                            <tbody id="customersTableBody"><tr><td colspan="6">Loading customers...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CUSTOMER MESSAGES -->
+            <section class="admin-section" id="messages">
+                <div class="section-heading"><div><h2>Customer Messages</h2><p>Read and respond to customer enquiries.</p></div><button class="btn btn-outline" data-refresh-section="messages">↻ Refresh</button></div>
+                <div class="message-box" id="messagesMessage"></div>
+                <div class="messages-layout">
+                    <div class="table-card conversations-card">
+                        <div class="panel-heading"><h3>Conversations</h3></div>
+                        <div id="conversationsList" class="conversations-list"><p class="empty-state">Loading conversations...</p></div>
+                    </div>
+                    <div class="table-card conversation-detail-card">
+                        <div class="conversation-header">
+                            <div><h3 id="conversationCustomerName">Select a conversation</h3><p id="conversationCustomerContact">Customer messages will appear here.</p></div>
+                            <button class="btn btn-outline" id="conversationStatusButton" hidden>Close Conversation</button>
+                        </div>
+                        <div id="conversationMessages" class="conversation-messages"><p class="empty-state">Choose a conversation to view messages.</p></div>
+                        <form id="adminReplyForm" class="reply-form" hidden>
+                            <textarea id="adminReplyMessage" rows="3" maxlength="4000" placeholder="Write your reply..." required></textarea>
+                            <button class="btn btn-primary" type="submit" id="sendAdminReplyButton">Send Reply</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REVIEWS -->
+            <section class="admin-section" id="reviews">
+                <div class="section-heading"><div><h2>Review Management</h2><p>Moderate customer product reviews.</p></div><button class="btn btn-outline" data-refresh-section="reviews">↻ Refresh</button></div>
+                <div class="message-box" id="reviewsMessage"></div>
+                <div class="table-card">
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead><tr><th>Customer</th><th>Product</th><th>Rating</th><th>Comment</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+                            <tbody id="reviewsTableBody"><tr><td colspan="7">Loading reviews...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INVENTORY -->
+            <section class="admin-section" id="inventory">
+                <div class="section-heading"><div><h2>Inventory Management</h2><p>Monitor available stock and track inventory movements.</p></div><button class="btn btn-outline" data-refresh-section="inventory">↻ Refresh</button></div>
+                <div class="stats-grid">
+                    <div class="stat-card"><span class="stat-label">Inventory Products</span><strong id="inventoryProductsStat">0</strong></div>
+                    <div class="stat-card"><span class="stat-label">Low Stock</span><strong id="lowStockStat">0</strong></div>
+                    <div class="stat-card"><span class="stat-label">Out of Stock</span><strong id="outOfStockStat">0</strong></div>
+                </div>
+                <div class="message-box" id="inventoryMessage"></div>
+                <div class="table-card">
+                    <div class="panel-heading"><h3>Current Stock</h3></div>
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Stock Status</th><th>Action</th></tr></thead>
+                            <tbody id="inventoryTableBody"><tr><td colspan="5">Loading inventory...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="form-card" id="stockAdjustmentPanel" hidden>
+                    <h3>Adjust Product Stock</h3>
+                    <p id="stockAdjustmentProductName"></p>
+                    <form id="stockAdjustmentForm">
+                        <input type="hidden" id="stockAdjustmentProductId">
+                        <div class="form-grid">
+                            <div class="form-group"><label for="stockAdjustmentQuantity">Quantity Change</label><input id="stockAdjustmentQuantity" type="number" step="1" required placeholder="Use positive or negative number"></div>
+                            <div class="form-group"><label for="stockAdjustmentNote">Reason / Note</label><input id="stockAdjustmentNote" required placeholder="e.g. New stock received"></div>
+                        </div>
+                        <div class="message-box" id="stockAdjustmentMessage"></div>
+                        <div class="form-actions"><button class="btn btn-primary" type="submit">Save Adjustment</button><button class="btn btn-outline" type="button" id="cancelStockAdjustmentButton">Cancel</button></div>
+                    </form>
+                </div>
+                <div class="table-card">
+                    <div class="panel-heading"><h3>Inventory Movement History</h3></div>
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead><tr><th>Product</th><th>Movement</th><th>Quantity Change</th><th>Changed By</th><th>Date</th></tr></thead>
+                            <tbody id="inventoryMovementsTableBody"><tr><td colspan="5">Loading movements...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BUSINESS RECORDS -->
+            <section class="admin-section" id="records">
+                <div class="section-heading">
+                    <div><h2>Business Records</h2><p>Review business activity and keep printable records.</p></div>
+                    <button class="btn btn-outline" id="printRecordsButton">Print Records</button>
+                </div>
+                <div class="form-card">
+                    <div class="form-grid">
+                        <div class="form-group"><label for="recordsLimit">Number of Activity Records</label><select id="recordsLimit"><option value="50">Latest 50</option><option value="100" selected>Latest 100</option><option value="200">Latest 200</option><option value="300">Latest 300</option></select></div>
+                        <div class="form-group"><label>&nbsp;</label><button class="btn btn-primary" id="loadRecordsButton">Load Records</button></div>
+                    </div>
+                </div>
+                <div id="businessRecordsPrintArea">
+                    <div class="table-card">
+                        <div class="panel-heading"><h3>Business Activity Log</h3></div>
+                        <div class="table-wrapper">
+                            <table class="admin-table">
+                                <thead><tr><th>Date</th><th>Activity</th><th>Description</th><th>Record Type</th><th>Record ID</th></tr></thead>
+                                <tbody id="businessActivitiesTableBody"><tr><td colspan="5">Load records to view activity.</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS -->
+            <section class="admin-section" id="settings">
+                <div class="section-heading"><div><h2>Admin Settings</h2><p>Administrator account information.</p></div></div>
+                <div class="form-card">
+                    <div class="settings-details">
+                        <div><span>Administrator Name</span><strong id="settingsAdminName">Administrator</strong></div>
+                        <div><span>Administrator Email</span><strong id="settingsAdminEmail">—</strong></div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-danger" id="settingsLogoutButton">Logout</button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <footer class="admin-footer">
+            <p>© <span id="currentYear"></span> JUSTMI LUXURIES. All rights reserved.</p>
+            <span>POWERED BY FOCUS PROFESSIONALS</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>

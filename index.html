@@ -1,34 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>JUSTMI_LUXURIES | Luxury Fashion</title>
-
-    <meta
-        name="description"
-        content="JUSTMI_LUXURIES — premium fashion, footwear, handbags and accessories for women and men in Nigeria."
-    >
-
+    <meta name="description" content="JUSTMI_LUXURIES — premium fashion, footwear, handbags and accessories for women and men in Nigeria.">
     <meta name="theme-color" content="#4b1828">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
-        rel="stylesheet"
-    >
-
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-
-    <!-- ==================================================
-         NIGERIA DATE & TIME
-    ================================================== -->
 
     <div class="top-date-bar">
         <span id="nigeriaDate">Loading date...</span>
@@ -36,13 +22,8 @@
         <span id="nigeriaTime">Loading time...</span>
     </div>
 
-
-    <!-- ==================================================
-         HEADER
-    ================================================== -->
-
+    <!-- HEADER -->
     <header class="site-header">
-
         <div class="header-inner">
 
             <a href="#home" class="brand">
@@ -50,68 +31,46 @@
                 <span>LUXURIES</span>
             </a>
 
-
-            <button
-                type="button"
-                class="menu-toggle"
-                id="menuToggle"
-                aria-label="Open menu"
-                aria-expanded="false"
-            >
+            <button type="button" class="menu-toggle" id="menuToggle"
+                aria-label="Open menu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
 
-
             <nav class="main-nav" id="mobileMenu">
-
                 <a href="#home">Home</a>
+                <a href="#collections">Explore</a>
                 <a href="#women">Women</a>
                 <a href="#men">Men</a>
-                <a href="#collections">Collections</a>
-                <a href="#accessories">Accessories</a>
-                <a href="#testimonials">Experiences</a>
-
+                <a href="#accessories">Bags & Accessories</a>
+                <a href="#shop">Shoes & Heels</a>
+                <a href="#shop">Shop</a>
+                <a href="#wishlist">Wishlist <span class="nav-wishlist-count" id="wishlistCount">0</span></a>
+                <a href="#size-guide">Size Guide</a>
+                <a href="#track-order">Track Order</a>
             </nav>
 
-
             <div class="header-actions">
+                <button type="button" class="account-button" id="accountButton">
+                    My Account
+                </button>
 
-                <button
-                    type="button"
-                    class="cart-button"
-                    id="headerCart"
-                >
+                <button type="button" class="cart-button" id="headerCart">
                     <span>Shopping Bag</span>
                     <span class="cart-count" id="cartCount">0</span>
                 </button>
-
             </div>
 
         </div>
-
     </header>
-
-
-    <!-- ==================================================
-         MAIN
-    ================================================== -->
 
     <main id="home">
 
-
-        <!-- ==================================================
-             HERO
-        ================================================== -->
-
+        <!-- HERO -->
         <section class="hero-section">
-
             <div class="hero-content">
-
-                <p class="eyebrow">
-                    THE ART OF ELEGANT DRESSING
-                </p>
+                <p class="eyebrow">THE ART OF ELEGANT DRESSING</p>
 
                 <h1>
                     Style That Speaks.
@@ -120,1199 +79,1228 @@
                 </h1>
 
                 <p class="hero-description">
-                    Discover carefully selected fashion pieces
-                    that bring confidence, beauty and sophistication
-                    to every occasion.
+                    Discover carefully selected fashion pieces that bring
+                    confidence, beauty and sophistication to every occasion.
                 </p>
 
                 <div class="hero-actions">
-
-                    <a href="#shop" class="primary-button">
-                        Shop The Collection
-                    </a>
-
-                    <a href="#collections" class="secondary-button">
-                        Explore
-                    </a>
-
+                    <a href="#shop" class="primary-button">Shop The Collection</a>
+                    <a href="#collections" class="secondary-button">Explore</a>
                 </div>
-
             </div>
 
-
             <div class="hero-image-wrap">
-
                 <img
                     src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85"
                     alt="JUSTMI_LUXURIES fashion collection"
                     class="hero-image"
                 >
-
             </div>
-
         </section>
 
-
-        <!-- ==================================================
-             WELCOME
-        ================================================== -->
-
+        <!-- WELCOME -->
         <section class="welcome-section">
-
             <div class="section-heading">
-
-                <p class="eyebrow">
-                    WELCOME TO JUSTMI_LUXURIES
-                </p>
-
-                <h2>
-                    Luxury With A Personal Touch
-                </h2>
-
+                <p class="eyebrow">WELCOME TO JUSTMI_LUXURIES</p>
+                <h2>Luxury With A Personal Touch</h2>
                 <p>
-                    We curate timeless fashion for women and men
-                    who appreciate quality, confidence and refined
-                    personal style.
+                    We curate timeless fashion for women and men who appreciate
+                    quality, confidence and refined personal style.
                 </p>
-
             </div>
-
         </section>
 
-
-        <!-- ==================================================
-             COLLECTION CATEGORIES
-        ================================================== -->
-
-        <section
-            class="categories-section"
-            id="collections"
-        >
-
+        <!-- CATEGORIES -->
+        <section class="categories-section" id="collections">
             <div class="section-heading">
-
-                <p class="eyebrow">
-                    EXPLORE
-                </p>
-
-                <h2>
-                    Discover Your Style
-                </h2>
-
+                <p class="eyebrow">EXPLORE</p>
+                <h2>Discover Your Style</h2>
             </div>
-
 
             <div class="category-grid">
 
-                <a
-                    href="#women"
-                    class="category-card"
-                >
-
-                    <img
-                        src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=900&q=85"
-                        alt="Women's fashion"
-                        loading="lazy"
-                    >
-
+                <a href="#women" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=900&q=85" alt="Women's fashion" loading="lazy">
                     <div class="category-card-content">
-
                         <p>01</p>
-
-                        <h3>
-                            Women
-                        </h3>
-
-                        <span>
-                            Explore collection →
-                        </span>
-
+                        <h3>Women</h3>
+                        <span>Explore collection →</span>
                     </div>
-
                 </a>
 
-
-                <a
-                    href="#men"
-                    class="category-card"
-                >
-
-                    <img
-                        src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?auto=format&fit=crop&w=900&q=85"
-                        alt="Men's fashion"
-                        loading="lazy"
-                    >
-
+                <a href="#men" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?auto=format&fit=crop&w=900&q=85" alt="Men's fashion" loading="lazy">
                     <div class="category-card-content">
-
                         <p>02</p>
-
-                        <h3>
-                            Men
-                        </h3>
-
-                        <span>
-                            Explore collection →
-                        </span>
-
+                        <h3>Men</h3>
+                        <span>Explore collection →</span>
                     </div>
-
                 </a>
 
-
-                <a
-                    href="#accessories"
-                    class="category-card"
-                >
-
-                    <img
-                        src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85"
-                        alt="Luxury bags and accessories"
-                        loading="lazy"
-                    >
-
+                <a href="#accessories" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85" alt="Luxury bags and accessories" loading="lazy">
                     <div class="category-card-content">
-
                         <p>03</p>
-
-                        <h3>
-                            Bags & Accessories
-                        </h3>
-
-                        <span>
-                            Explore collection →
-                        </span>
-
+                        <h3>Bags & Accessories</h3>
+                        <span>Explore collection →</span>
                     </div>
-
                 </a>
 
-
-                <a
-                    href="#shop"
-                    class="category-card"
-                >
-
-                    <img
-                        src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=85"
-                        alt="Luxury shoes and heels"
-                        loading="lazy"
-                    >
-
+                <a href="#shop" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=85" alt="Luxury shoes and heels" loading="lazy">
                     <div class="category-card-content">
-
                         <p>04</p>
-
-                        <h3>
-                            Shoes & Heels
-                        </h3>
-
-                        <span>
-                            Explore collection →
-                        </span>
-
+                        <h3>Shoes & Heels</h3>
+                        <span>Explore collection →</span>
                     </div>
-
                 </a>
 
             </div>
-
         </section>
 
-
-        <!-- ==================================================
-             WOMEN
-        ================================================== -->
-
-        <section
-            class="collection-intro"
-            id="women"
-        >
-
+        <!-- WOMEN -->
+        <section class="collection-intro" id="women">
             <div>
-
-                <p class="eyebrow">
-                    FOR HER
-                </p>
-
-                <h2>
-                    Women's Collection
-                </h2>
-
+                <p class="eyebrow">FOR HER</p>
+                <h2>Women's Collection</h2>
                 <p>
-                    Elegant gowns, refined separates, statement
-                    pieces and accessories designed to make every
-                    appearance memorable.
+                    Elegant gowns, refined separates, statement pieces and
+                    accessories designed to make every appearance memorable.
                 </p>
-
-                <button
-                    type="button"
-                    class="primary-button filter-link"
-                    data-filter="women"
-                >
+                <button type="button" class="primary-button filter-link" data-filter="women">
                     Shop Women
                 </button>
-
             </div>
-
         </section>
 
-
-        <!-- ==================================================
-             MEN
-        ================================================== -->
-
-        <section
-            class="collection-intro collection-men"
-            id="men"
-        >
-
+        <!-- MEN -->
+        <section class="collection-intro collection-men" id="men">
             <div>
-
-                <p class="eyebrow">
-                    FOR HIM
-                </p>
-
-                <h2>
-                    Men's Collection
-                </h2>
-
+                <p class="eyebrow">FOR HIM</p>
+                <h2>Men's Collection</h2>
                 <p>
-                    Polished shirts, premium denim, footwear and
-                    timeless pieces created for confident modern style.
+                    Polished shirts, premium denim, footwear and timeless
+                    pieces created for confident modern style.
                 </p>
-
-                <button
-                    type="button"
-                    class="primary-button filter-link"
-                    data-filter="men"
-                >
+                <button type="button" class="primary-button filter-link" data-filter="men">
                     Shop Men
                 </button>
-
             </div>
-
         </section>
 
-
-        <!-- ==================================================
-             ACCESSORIES
-        ================================================== -->
-
-        <section
-            class="collection-intro"
-            id="accessories"
-        >
-
+        <!-- ACCESSORIES -->
+        <section class="collection-intro" id="accessories">
             <div>
-
-                <p class="eyebrow">
-                    COMPLETE THE LOOK
-                </p>
-
-                <h2>
-                    Bags, Shoes & Accessories
-                </h2>
-
+                <p class="eyebrow">COMPLETE THE LOOK</p>
+                <h2>Bags, Shoes & Accessories</h2>
                 <p>
-                    Finish your look with carefully selected
-                    handbags, shoes and luxury accessories.
+                    Finish your look with carefully selected handbags,
+                    shoes and luxury accessories.
                 </p>
-
-                <button
-                    type="button"
-                    class="primary-button filter-link"
-                    data-filter="accessories"
-                >
+                <button type="button" class="primary-button filter-link" data-filter="accessories">
                     Explore Accessories
                 </button>
-
             </div>
-
         </section>
 
-
-        <!-- ==================================================
-             SHOP
-        ================================================== -->
-
-        <section
-            class="shop-section"
-            id="shop"
-        >
-
+        <!-- SHOP -->
+        <section class="shop-section" id="shop">
             <div class="section-heading">
-
-                <p class="eyebrow">
-                    SHOP JUSTMI
-                </p>
-
-                <h2>
-                    Curated For You
-                </h2>
-
+                <p class="eyebrow">SHOP JUSTMI</p>
+                <h2>Curated For You</h2>
             </div>
-
 
             <div class="shop-controls">
-
                 <div class="search-box">
-
-                    <input
-                        type="search"
-                        id="productSearch"
-                        placeholder="Search products..."
-                        aria-label="Search products"
-                    >
-
+                    <input type="search" id="productSearch"
+                        placeholder="Search products..." aria-label="Search products">
                 </div>
-
 
                 <div class="filter-buttons">
+                    <button type="button" class="filter-button active" data-filter="all">All</button>
+                    <button type="button" class="filter-button" data-filter="women">Women</button>
+                    <button type="button" class="filter-button" data-filter="men">Men</button>
+                    <button type="button" class="filter-button" data-filter="shoes">Shoes</button>
+                    <button type="button" class="filter-button" data-filter="bags">Bags</button>
+                    <button type="button" class="filter-button" data-filter="accessories">Accessories</button>
+                </div>
+            </div>
 
-                    <button
-                        type="button"
-                        class="filter-button active"
-                        data-filter="all"
-                    >
-                        All
-                    </button>
+            <div class="catalogue-heading">
+                <span id="productCount">0 items</span>
+                <span>Carefully selected pieces</span>
+            </div>
 
-                    <button
-                        type="button"
-                        class="filter-button"
-                        data-filter="women"
-                    >
-                        Women
-                    </button>
+            <div class="product-grid" id="productGrid"></div>
+        </section>
 
-                    <button
-                        type="button"
-                        class="filter-button"
-                        data-filter="men"
-                    >
-                        Men
-                    </button>
+        <!-- WISHLIST -->
+        <section class="wishlist-section" id="wishlist">
+            <div class="section-heading">
+                <p class="eyebrow">YOUR PERSONAL SELECTION</p>
+                <h2>Your Wishlist</h2>
+                <p>
+                    Keep the pieces you love close. Your saved items will
+                    remain available in this browser.
+                </p>
+            </div>
 
-                    <button
-                        type="button"
-                        class="filter-button"
-                        data-filter="shoes"
-                    >
-                        Shoes
-                    </button>
+            <div class="wishlist-summary">
+                <span><strong id="wishlistItemCount">0</strong> saved items</span>
+                <a href="#shop" class="wishlist-shop-link">Continue Shopping</a>
+            </div>
 
-                    <button
-                        type="button"
-                        class="filter-button"
-                        data-filter="bags"
-                    >
-                        Bags
-                    </button>
+            <div class="wishlist-grid" id="wishlistGrid">
+                <div class="empty-state">
+                    <h3>Your wishlist is waiting</h3>
+                    <p>Tap the heart on a product to save it here.</p>
+                </div>
+            </div>
+        </section>
 
-                    <button
-                        type="button"
-                        class="filter-button"
-                        data-filter="accessories"
-                    >
-                        Accessories
-                    </button>
+        <!-- SIZE GUIDE -->
+        <section class="size-guide-section" id="size-guide">
+            <div class="section-heading">
+                <p class="eyebrow">THE PERFECT FIT</p>
+                <h2>JUSTMI Size Guide</h2>
+                <p>
+                    Use these general UK size references to help choose your fit.
+                    Actual measurements may vary by product, cut and brand.
+                </p>
+            </div>
 
+            <div class="size-guide-content">
+
+                <div class="size-guide-block">
+                    <h3>Women's Clothing</h3>
+                    <p class="size-guide-note">
+                        Approximate UK clothing sizes and body measurements.
+                        Measurements are in inches.
+                    </p>
+
+                    <div class="size-table-wrap">
+                        <table class="size-table">
+                            <thead>
+                                <tr>
+                                    <th>UK Size</th>
+                                    <th>Bust</th>
+                                    <th>Waist</th>
+                                    <th>Hips</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>6</td><td>31</td><td>24</td><td>34</td></tr>
+                                <tr><td>8</td><td>32</td><td>25</td><td>35</td></tr>
+                                <tr><td>10</td><td>34</td><td>27</td><td>37</td></tr>
+                                <tr><td>12</td><td>36</td><td>29</td><td>39</td></tr>
+                                <tr><td>14</td><td>38</td><td>31</td><td>41</td></tr>
+                                <tr><td>16</td><td>40</td><td>33</td><td>43</td></tr>
+                                <tr><td>18</td><td>42</td><td>35</td><td>45</td></tr>
+                                <tr><td>20</td><td>44</td><td>37</td><td>47</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="size-guide-block">
+                    <h3>Men's Clothing</h3>
+                    <p class="size-guide-note">
+                        Approximate body chest and waist measurements.
+                        Measurements are in inches.
+                    </p>
+
+                    <div class="size-table-wrap">
+                        <table class="size-table">
+                            <thead>
+                                <tr>
+                                    <th>Size</th>
+                                    <th>Chest</th>
+                                    <th>Waist</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>XS</td><td>34–36</td><td>28–30</td></tr>
+                                <tr><td>S</td><td>36–38</td><td>30–32</td></tr>
+                                <tr><td>M</td><td>38–40</td><td>32–34</td></tr>
+                                <tr><td>L</td><td>40–42</td><td>34–36</td></tr>
+                                <tr><td>XL</td><td>42–44</td><td>36–38</td></tr>
+                                <tr><td>XXL</td><td>44–46</td><td>38–40</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="size-guide-block">
+                    <h3>Women's Shoes & Heels</h3>
+                    <p class="size-guide-note">
+                        Approximate UK to EU shoe size conversion.
+                    </p>
+
+                    <div class="size-table-wrap">
+                        <table class="size-table">
+                            <thead>
+                                <tr>
+                                    <th>UK</th>
+                                    <th>EU</th>
+                                    <th>UK</th>
+                                    <th>EU</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>2</td><td>35</td><td>6</td><td>39</td></tr>
+                                <tr><td>3</td><td>36</td><td>7</td><td>40</td></tr>
+                                <tr><td>4</td><td>37</td><td>8</td><td>41</td></tr>
+                                <tr><td>5</td><td>38</td><td>9</td><td>42</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="size-guide-block">
+                    <h3>Men's Shoes</h3>
+                    <p class="size-guide-note">
+                        Approximate UK to EU shoe size conversion.
+                    </p>
+
+                    <div class="size-table-wrap">
+                        <table class="size-table">
+                            <thead>
+                                <tr>
+                                    <th>UK</th>
+                                    <th>EU</th>
+                                    <th>UK</th>
+                                    <th>EU</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>6</td><td>40</td><td>10</td><td>44</td></tr>
+                                <tr><td>7</td><td>41</td><td>11</td><td>45</td></tr>
+                                <tr><td>8</td><td>42</td><td>12</td><td>46</td></tr>
+                                <tr><td>9</td><td>43</td><td>13</td><td>47</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="size-guide-advice">
+                    <h3>How To Measure</h3>
+                    <p><strong>Bust / Chest:</strong> Measure around the fullest part of your chest, keeping the tape level.</p>
+                    <p><strong>Waist:</strong> Measure around your natural waist, without pulling the tape too tight.</p>
+                    <p><strong>Hips:</strong> Measure around the fullest part of your hips.</p>
+                    <p><strong>Shoes:</strong> Measure your foot from the back of your heel to the tip of your longest toe.</p>
+                    <p class="size-guide-disclaimer">
+                        If you are between sizes or unsure about a particular item,
+                        contact JUSTMI_LUXURIES before ordering. Always check the
+                        product's own size information where available.
+                    </p>
                 </div>
 
             </div>
-
-
-            <div class="catalogue-heading">
-
-                <span id="productCount">
-                    0 items
-                </span>
-
-                <span>
-                    Carefully selected pieces
-                </span>
-
-            </div>
-
-
-            <div
-                class="product-grid"
-                id="productGrid"
-            ></div>
-
         </section>
-                <!-- ==================================================
-             CUSTOMER EXPERIENCES
-        ================================================== -->
 
-        <section
-            class="testimonials-section"
-            id="testimonials"
-        >
+        <!-- TRACK ORDER -->
+        <section class="order-tracking-section" id="track-order">
 
             <div class="section-heading">
-
-                <p class="eyebrow">
-                    CUSTOMER EXPERIENCES
-                </p>
-
-                <h2>
-                    Loved By Our Customers
-                </h2>
-
+                <p class="eyebrow">YOUR JUSTMI ORDER</p>
+                <h2>Track Your Order</h2>
                 <p>
-                    Your experience matters to us.
-                    Share your thoughts after shopping with
-                    JUSTMI_LUXURIES.
+                    Follow your order's progress. Enter the order reference
+                    sent to you after checkout and the phone number used
+                    when placing your order.
                 </p>
-
             </div>
 
+            <div class="order-tracking-card">
 
-            <div
-                class="testimonial-grid"
-                id="testimonialGrid"
-            ></div>
+                <div class="tracking-icon">✦</div>
 
+                <h3>Where Is Your Order?</h3>
 
-            <div class="experience-form-wrap">
-
-                <h3>
-                    Share Your Experience
-                </h3>
-
-                <p class="form-note">
-                    Tell us about your experience with
-                    JUSTMI_LUXURIES.
+                <p class="tracking-intro">
+                    Your order reference can be found in your order
+                    confirmation.
                 </p>
 
+                <form id="orderTrackingForm">
 
-                <form id="testimonialForm">
+                    <div class="form-group">
+                        <label for="trackingOrderNumber">Order Reference</label>
+                        <input
+                            type="text"
+                            id="trackingOrderNumber"
+                            placeholder="Example: JML-1796514162681-51FE9C"
+                            required
+                            autocomplete="off"
+                        >
+                    </div>
 
-                    <input
-                        type="text"
-                        id="testimonialName"
-                        placeholder="Your name"
-                        required
-                    >
+                    <div class="form-group">
+                        <label for="trackingPhone">Checkout Phone Number</label>
+                        <input
+                            type="tel"
+                            id="trackingPhone"
+                            placeholder="Enter the phone number used at checkout"
+                            required
+                            autocomplete="tel"
+                        >
+                    </div>
 
+                    <p id="trackingMessage" class="account-message" aria-live="polite"></p>
 
-                    <select
-                        id="testimonialRating"
-                        required
-                    >
-
-                        <option value="5">
-                            5 Stars — Excellent
-                        </option>
-
-                        <option value="4">
-                            4 Stars — Very Good
-                        </option>
-
-                        <option value="3">
-                            3 Stars — Good
-                        </option>
-
-                        <option value="2">
-                            2 Stars — Fair
-                        </option>
-
-                        <option value="1">
-                            1 Star — Needs Improvement
-                        </option>
-
-                    </select>
-
-
-                    <textarea
-                        id="testimonialMessage"
-                        rows="5"
-                        placeholder="Share your experience..."
-                        required
-                    ></textarea>
-
-
-                    <button
-                        type="submit"
-                        class="primary-button"
-                    >
-                        Submit Experience
+                    <button type="submit" class="primary-button" id="trackOrderButton">
+                        Track My Order
                     </button>
 
                 </form>
 
+                <div id="trackingResult" class="tracking-result" hidden>
+
+                    <div class="tracking-result-heading">
+                        <p class="eyebrow">ORDER DETAILS</p>
+                        <h3 id="trackingResultTitle">Order Status</h3>
+                        <p id="trackingResultReference"></p>
+                    </div>
+
+                    <div class="tracking-summary">
+                        <div>
+                            <span>Order Status</span>
+                            <strong id="trackingStatus">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Payment Status</span>
+                            <strong id="trackingPaymentStatus">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Order Total</span>
+                            <strong id="trackingTotal">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Order Date</span>
+                            <strong id="trackingDate">-</strong>
+                        </div>
+                    </div>
+
+                    <div class="tracking-progress">
+                        <h4>Order Progress</h4>
+                        <div id="trackingProgressSteps"></div>
+                    </div>
+
+                    <div class="tracking-extra" id="trackingExtra"></div>
+
+                    <div class="tracking-history">
+                        <h4>Order Updates</h4>
+                        <div id="trackingHistory"></div>
+                    </div>
+
+                </div>
+
             </div>
 
         </section>
 
+        <!-- CUSTOMER EXPERIENCES -->
+        <section class="testimonials-section" id="testimonials">
 
-        <!-- ==================================================
-             PRODUCT DETAILS MODAL
-        ================================================== -->
+            <div class="section-heading">
+                <p class="eyebrow">CUSTOMER EXPERIENCES</p>
+                <h2>Loved By Our Customers</h2>
+                <p>
+                    Your experience matters to us. Share your thoughts
+                    after shopping with JUSTMI_LUXURIES.
+                </p>
+            </div>
 
-        <div
-            class="modal"
-            id="productModal"
-        >
+            <div class="testimonial-grid" id="testimonialGrid"></div>
 
-            <div class="modal-content product-modal-content">
+            <div class="experience-form-wrap">
+                <h3>Share Your Experience</h3>
+                <p class="form-note">Tell us about your experience with JUSTMI_LUXURIES.</p>
 
-                <button
-                    type="button"
-                    class="modal-close"
-                    id="productModalClose"
-                    aria-label="Close product details"
-                >
-                    ×
-                </button>
+                <form id="testimonialForm">
+                    <input type="text" id="testimonialName" placeholder="Your name" required>
 
+                    <select id="testimonialRating" required>
+                        <option value="5">5 Stars — Excellent</option>
+                        <option value="4">4 Stars — Very Good</option>
+                        <option value="3">3 Stars — Good</option>
+                        <option value="2">2 Stars — Fair</option>
+                        <option value="1">1 Star — Needs Improvement</option>
+                    </select>
 
-                <div class="product-detail-layout">
+                    <textarea id="testimonialMessage" rows="5"
+                        placeholder="Share your experience..." required></textarea>
 
-                    <div class="product-detail-image">
+                    <button type="submit" class="primary-button">Submit Experience</button>
+                </form>
+            </div>
 
-                        <img
-                            id="modalProductImage"
-                            src=""
-                            alt=""
-                        >
+        </section>
+
+        <!-- STORE POLICIES -->
+        <section class="policies-section" id="policies">
+
+            <div class="section-heading">
+                <p class="eyebrow">SHOP WITH CONFIDENCE</p>
+                <h2>Our Store Policies</h2>
+                <p>
+                    We want every JUSTMI_LUXURIES shopping experience
+                    to be clear, convenient and reassuring. Please
+                    review our policies before placing an order.
+                </p>
+            </div>
+
+            <div class="policies-content">
+
+                <!-- PRIVACY POLICY -->
+                <details class="policy-item">
+                    <summary>01. Privacy Policy</summary>
+                    <div class="policy-body">
+
+                        <p>
+                            JUSTMI_LUXURIES respects your privacy and is
+                            committed to handling your personal information
+                            responsibly.
+                        </p>
+
+                        <h4>Information We Collect</h4>
+                        <p>
+                            When you create an account, place an order or
+                            contact us, we may collect your name, phone
+                            number, email address, delivery address,
+                            order details and other information you
+                            voluntarily provide.
+                        </p>
+
+                        <h4>How We Use Your Information</h4>
+                        <ul>
+                            <li>To process and confirm customer orders.</li>
+                            <li>To arrange deliveries and communicate order updates.</li>
+                            <li>To respond to enquiries and customer complaints.</li>
+                            <li>To manage customer accounts.</li>
+                            <li>To improve our products and shopping experience.</li>
+                        </ul>
+
+                        <h4>Sharing of Information</h4>
+                        <p>
+                            We may share necessary information with delivery
+                            providers, payment service providers and other
+                            relevant service providers where required to
+                            fulfil an order or operate the store.
+                        </p>
+                        <p>
+                            We do not sell customers' personal information.
+                        </p>
+
+                        <h4>Data Protection</h4>
+                        <p>
+                            We take reasonable steps to protect customer
+                            information against unauthorized access,
+                            alteration, disclosure or loss. However,
+                            no online system can be guaranteed to be
+                            completely secure.
+                        </p>
+
+                        <h4>Your Privacy Choices</h4>
+                        <p>
+                            You may contact us to request access to or
+                            correction of your personal information,
+                            or to raise a privacy concern.
+                        </p>
+
+                        <h4>Contact</h4>
+                        <p>
+                            For privacy enquiries, contact
+                            <a href="mailto:Nyaborj@gmail.com">Nyaborj@gmail.com</a>.
+                        </p>
 
                     </div>
+                </details>
 
+                <!-- TERMS AND CONDITIONS -->
+                <details class="policy-item">
+                    <summary>02. Terms &amp; Conditions</summary>
+                    <div class="policy-body">
+
+                        <h4>Using Our Website</h4>
+                        <p>
+                            By accessing or using the JUSTMI_LUXURIES
+                            website, you agree to use the website
+                            responsibly and provide accurate information
+                            when creating an account or placing an order.
+                        </p>
+
+                        <h4>Products and Availability</h4>
+                        <p>
+                            Product descriptions, photographs, sizes
+                            and prices are provided to help customers
+                            make informed purchasing decisions.
+                            Colours may appear slightly different
+                            depending on your screen or device.
+                        </p>
+                        <p>
+                            All products are subject to availability
+                            and order confirmation.
+                        </p>
+
+                        <h4>Orders</h4>
+                        <p>
+                            Submitting an order through the website
+                            represents a request to purchase.
+                            Orders are subject to confirmation by
+                            JUSTMI_LUXURIES, including product
+                            availability, payment arrangements and
+                            delivery details.
+                        </p>
+
+                        <h4>Prices and Currency</h4>
+                        <p>
+                            Prices are displayed in Nigerian Naira (NGN).
+                            Any applicable delivery charges will be
+                            communicated to the customer before the
+                            order is finalized.
+                        </p>
+
+                        <h4>Customer Responsibility</h4>
+                        <p>
+                            Customers are responsible for providing
+                            accurate contact details, delivery
+                            information and product selections.
+                            Please review your order carefully
+                            before confirming it.
+                        </p>
+
+                        <h4>Website Content</h4>
+                        <p>
+                            Website text, branding, graphics and
+                            other original content may not be copied,
+                            reproduced or commercially used without
+                            appropriate authorization.
+                        </p>
+
+                        <h4>Changes to These Terms</h4>
+                        <p>
+                            JUSTMI_LUXURIES may update these terms
+                            when necessary. The version published
+                            on this website will be the current
+                            version.
+                        </p>
+
+                    </div>
+                </details>
+
+                <!-- SHIPPING POLICY -->
+                <details class="policy-item">
+                    <summary>03. Shipping &amp; Delivery Policy</summary>
+                    <div class="policy-body">
+
+                        <h4>Delivery Locations</h4>
+                        <p>
+                            Delivery arrangements are confirmed
+                            according to the customer's location
+                            and the availability of a suitable
+                            delivery service.
+                        </p>
+
+                        <h4>Delivery Charges</h4>
+                        <p>
+                            Delivery charges are not automatically
+                            included in the product subtotal.
+                            The applicable delivery fee will be
+                            communicated and confirmed with the
+                            customer before the order is finalized.
+                        </p>
+
+                        <h4>Delivery Timelines</h4>
+                        <p>
+                            Estimated delivery arrangements will
+                            be communicated after the order and
+                            delivery location have been confirmed.
+                            Delivery times may vary depending on
+                            location, product availability and
+                            delivery-service conditions.
+                        </p>
+
+                        <h4>Receiving Your Order</h4>
+                        <p>
+                            Customers should provide a complete
+                            delivery address and a reachable phone
+                            number. Please inspect your order when
+                            it arrives and contact us promptly if
+                            there is a problem.
+                        </p>
+
+                        <h4>Delivery Delays</h4>
+                        <p>
+                            If a delay occurs, we will make
+                            reasonable efforts to communicate
+                            relevant updates to the customer.
+                        </p>
+
+                        <h4>Delivery Enquiries</h4>
+                        <p>
+                            For delivery questions, contact us
+                            through our official WhatsApp number
+                            or email address.
+                        </p>
+
+                    </div>
+                </details>
+
+                <!-- RETURNS AND REFUNDS -->
+                <details class="policy-item">
+                    <summary>04. Returns, Refunds &amp; Exchanges Policy</summary>
+                    <div class="policy-body">
+
+                        <h4>7-Day Return and Exchange Period</h4>
+                        <p>
+                            Customers may contact JUSTMI_LUXURIES
+                            to request a return or exchange within
+                            <strong>7 days after delivery</strong>.
+                            Please contact us within this period
+                            so that we can review your request.
+                        </p>
+
+                        <h4>Eligibility for Returns and Exchanges</h4>
+                        <p>
+                            To be considered for a return or exchange,
+                            an item should generally:
+                        </p>
+
+                        <ul>
+                            <li>Be unused, unworn and unwashed.</li>
+                            <li>Remain in its original condition.</li>
+                            <li>Have original tags and packaging where applicable.</li>
+                            <li>Be accompanied by an order reference or proof of purchase.</li>
+                        </ul>
+
+                        <p>
+                            Items showing damage caused by use,
+                            washing or improper handling may not
+                            qualify for a return or exchange.
+                            This does not limit any consumer
+                            rights that apply under relevant law.
+                        </p>
+
+                        <h4>How to Request a Return or Exchange</h4>
+                        <p>
+                            Contact us within 7 days after delivery.
+                            Include your order reference, the item
+                            concerned and the reason for your request.
+                        </p>
+                        <p>
+                            Please wait for return instructions
+                            before sending an item back.
+                        </p>
+
+                        <h4>Incorrect, Damaged or Defective Items</h4>
+                        <p>
+                            If you receive an incorrect, damaged
+                            or defective item, contact us as soon
+                            as possible. Include your order reference
+                            and clear photographs where appropriate.
+                            We will review the issue and discuss
+                            an appropriate resolution.
+                        </p>
+
+                        <h4>Refunds</h4>
+                        <p>
+                            Approved refunds will be discussed
+                            with the customer and processed using
+                            an appropriate refund method.
+                            The refund method and expected
+                            processing time will be communicated
+                            after the request has been reviewed.
+                        </p>
+
+                        <h4>Exchange Availability</h4>
+                        <p>
+                            Exchanges depend on the availability
+                            of the requested replacement item.
+                            If the requested item is unavailable,
+                            we will discuss available alternatives.
+                        </p>
+
+                        <h4>Return Delivery Costs</h4>
+                        <p>
+                            Any return or exchange delivery costs
+                            will be communicated during the review
+                            of the request, taking into account
+                            the reason for the return and applicable
+                            consumer rights.
+                        </p>
+
+                        <h4>Contact Us</h4>
+                        <p>
+                            To request a return, refund or exchange,
+                            contact us through
+                            <a href="https://wa.me/2348129422499"
+                               target="_blank" rel="noopener">WhatsApp</a>
+                            or email.
+                        </p>
+
+                    </div>
+                </details>
+
+                <!-- PAYMENT POLICY -->
+                <details class="policy-item">
+                    <summary>05. Payment Policy</summary>
+                    <div class="policy-body">
+
+                        <h4>Available Payment Preferences</h4>
+                        <p>
+                            The checkout currently provides these
+                            payment preferences:
+                        </p>
+
+                        <ul>
+                            <li>Bank Transfer</li>
+                            <li>Card</li>
+                            <li>Pay on Delivery</li>
+                        </ul>
+
+                        <p>
+                            Availability of a payment option may
+                            depend on the order and delivery
+                            arrangements. Please wait for
+                            confirmation before assuming that
+                            an order has been accepted.
+                        </p>
+
+                        <h4>Bank Transfer</h4>
+                        <p>
+                            Customers selecting bank transfer
+                            should use only payment details
+                            confirmed through official
+                            JUSTMI_LUXURIES communication
+                            channels.
+                        </p>
+                        <p>
+                            Payment confirmation may be requested
+                            before an order is processed.
+                        </p>
+
+                        <h4>Card Payments</h4>
+                        <p>
+                            Where card payment is available,
+                            payment should be completed only
+                            through the authorized payment
+                            process provided for the order.
+                        </p>
+
+                        <h4>Pay on Delivery</h4>
+                        <p>
+                            Pay on Delivery is subject to
+                            confirmation and availability
+                            for the customer's location
+                            and order.
+                        </p>
+
+                        <h4>Payment Security</h4>
+                        <p>
+                            Customers should only make payments
+                            using payment instructions confirmed
+                            through official JUSTMI_LUXURIES
+                            communication channels.
+                        </p>
+                        <p>
+                            Never share your banking PIN,
+                            account password or one-time
+                            verification code with anyone.
+                        </p>
+
+                        <h4>Order Confirmation</h4>
+                        <p>
+                            Submitting the checkout form does
+                            not by itself mean that an order
+                            has been fully confirmed.
+                            Customers should wait for
+                            confirmation from JUSTMI_LUXURIES.
+                        </p>
+
+                        <h4>Payment Questions</h4>
+                        <p>
+                            If you have a question about a
+                            payment or order, contact us
+                            using our official contact details.
+                        </p>
+
+                    </div>
+                </details>
+
+            </div>
+
+            <p class="policies-contact">
+                Have questions about our policies?
+                <a href="https://wa.me/2348129422499"
+                   target="_blank" rel="noopener">
+                    Contact JUSTMI_LUXURIES on WhatsApp.
+                </a>
+            </p>
+
+        </section>
+
+        <!-- PRODUCT DETAILS MODAL -->
+        <div class="modal" id="productModal">
+            <div class="modal-content product-modal-content">
+
+                <button type="button" class="modal-close" id="productModalClose"
+                    aria-label="Close product details">×</button>
+
+                <div class="product-detail-layout">
+                    <div class="product-detail-image">
+                        <img id="modalProductImage" src="" alt="">
+                    </div>
 
                     <div class="product-detail-info">
+                        <p class="eyebrow">JUSTMI_LUXURIES</p>
+                        <h2 id="modalProductName">Product</h2>
+                        <div class="product-detail-price" id="modalProductPrice">₦0</div>
+                        <p id="modalProductDescription">Product description</p>
 
-                        <p class="eyebrow">
-                            JUSTMI_LUXURIES
-                        </p>
-
-                        <h2 id="modalProductName">
-                            Product
-                        </h2>
-
-                        <div
-                            class="product-detail-price"
-                            id="modalProductPrice"
-                        >
-                            ₦0
-                        </div>
-
-                        <p id="modalProductDescription">
-                            Product description
-                        </p>
-
-
-                        <label for="modalSize">
-                            Select Size
-                        </label>
-
+                        <label for="modalSize">Select Size</label>
                         <select id="modalSize"></select>
 
+                        <a href="#size-guide" class="size-guide-modal-link" id="modalSizeGuideLink">
+                            View Size Guide
+                        </a>
 
-                        <button
-                            type="button"
-                            class="primary-button"
-                            id="modalAddToCart"
-                        >
+                        <button type="button" class="primary-button" id="modalAddToCart">
                             Add To Shopping Bag
                         </button>
 
-
-                        <button
-                            type="button"
-                            class="secondary-button"
-                            id="modalOrder"
-                        >
+                        <button type="button" class="secondary-button" id="modalOrder">
                             Order Now
                         </button>
 
+                        <button type="button" class="wishlist-modal-button" id="modalWishlistButton">
+                            ♡ Save To Wishlist
+                        </button>
                     </div>
-
                 </div>
 
-
-                <!-- PRODUCT REVIEWS -->
-
-                <div
-                    class="product-reviews"
-                    id="productReviews"
-                ></div>
-
+                <div class="product-reviews" id="productReviews"></div>
             </div>
-
         </div>
 
+        <!-- CUSTOMER ACCOUNT MODAL -->
+        <div class="modal" id="accountModal">
+            <div class="modal-content account-modal-content">
 
-        <!-- ==================================================
-             CART DRAWER
-        ================================================== -->
+                <button type="button" class="modal-close" id="accountClose"
+                    aria-label="Close account">×</button>
 
-        <aside
-            class="cart-drawer"
-            id="cartDrawer"
-        >
-
-            <div class="cart-header">
-
-                <div>
-
-                    <p class="eyebrow">
-                        YOUR SELECTION
-                    </p>
-
-                    <h2>
-                        Shopping Bag
-                    </h2>
-
+                <div class="account-heading">
+                    <p class="eyebrow">WELCOME TO JUSTMI_LUXURIES</p>
+                    <h2 id="accountTitle">My Account</h2>
+                    <p id="accountDescription">Sign in to access your customer account.</p>
                 </div>
 
+                <form id="customerLoginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" required autocomplete="email">
+                    </div>
 
-                <button
-                    type="button"
-                    id="cartClose"
-                    aria-label="Close shopping bag"
-                >
-                    ×
-                </button>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required autocomplete="current-password">
+                    </div>
+
+                    <p id="loginMessage" class="account-message"></p>
+
+                    <button type="submit" class="primary-button" id="loginSubmit">Sign In</button>
+
+                    <p class="account-switch">
+                        Don't have an account?
+                        <button type="button" id="showRegister">Create Account</button>
+                    </p>
+                </form>
+
+                <form id="customerRegisterForm" hidden>
+                    <div class="form-group">
+                        <label for="registerName">Full Name</label>
+                        <input type="text" id="registerName" required autocomplete="name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerEmail">Email Address</label>
+                        <input type="email" id="registerEmail" required autocomplete="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerPhone">Phone Number</label>
+                        <input type="tel" id="registerPhone" autocomplete="tel">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerPassword">Create Password</label>
+                        <input type="password" id="registerPassword" minlength="8"
+                            required autocomplete="new-password">
+                        <small>Password must contain at least 8 characters.</small>
+                    </div>
+
+                    <p id="registerMessage" class="account-message"></p>
+
+                    <button type="submit" class="primary-button" id="registerSubmit">
+                        Create My Account
+                    </button>
+
+                    <p class="account-switch">
+                        Already have an account?
+                        <button type="button" id="showLogin">Sign In</button>
+                    </p>
+                </form>
+
+                <div id="customerProfile" hidden>
+                    <div class="account-profile-icon">JM</div>
+                    <h3 id="profileName">Customer</h3>
+                    <p id="profileEmail"></p>
+                    <p id="profilePhone"></p>
+                    <p class="account-message" id="profileMessage">
+                        You are signed in to your customer account.
+                    </p>
+                    <button type="button" class="secondary-button" id="accountLogout">
+                        Sign Out
+                    </button>
+                </div>
 
             </div>
+        </div>
 
+        <!-- CART DRAWER -->
+        <aside class="cart-drawer" id="cartDrawer">
 
-            <p
-                class="cart-count-text"
-                id="cartItemCount"
-            >
-                0 items
-            </p>
+            <div class="cart-header">
+                <div>
+                    <p class="eyebrow">YOUR SELECTION</p>
+                    <h2>Shopping Bag</h2>
+                </div>
+                <button type="button" id="cartClose" aria-label="Close shopping bag">×</button>
+            </div>
 
-
-            <div
-                class="cart-items"
-                id="cartItems"
-            ></div>
-
+            <p class="cart-count-text" id="cartItemCount">0 items</p>
+            <div class="cart-items" id="cartItems"></div>
 
             <div class="cart-summary">
-
                 <div class="summary-line">
-
-                    <span>
-                        Subtotal
-                    </span>
-
-                    <strong id="cartSubtotal">
-                        ₦0
-                    </strong>
-
+                    <span>Subtotal</span>
+                    <strong id="cartSubtotal">₦0</strong>
                 </div>
 
-
                 <div class="summary-line">
-
-                    <span>
-                        Delivery
-                    </span>
-
-                    <strong id="cartDelivery">
-                        To be confirmed
-                    </strong>
-
+                    <span>Delivery</span>
+                    <strong id="cartDelivery">To be confirmed</strong>
                 </div>
-
 
                 <div class="summary-line total-line">
-
-                    <span>
-                        Total
-                    </span>
-
-                    <strong id="cartTotal">
-                        ₦0
-                    </strong>
-
+                    <span>Total</span>
+                    <strong id="cartTotal">₦0</strong>
                 </div>
 
-
-                <button
-                    type="button"
-                    class="primary-button"
-                    id="checkoutButton"
-                >
+                <button type="button" class="primary-button" id="checkoutButton">
                     Proceed To Checkout
                 </button>
 
-
-                <button
-                    type="button"
-                    class="secondary-button"
-                    id="continueShopping"
-                >
+                <button type="button" class="secondary-button" id="continueShopping">
                     Continue Shopping
                 </button>
-
             </div>
 
         </aside>
 
-
-        <!-- ==================================================
-             CHECKOUT MODAL
-        ================================================== -->
-
-        <div
-            class="modal"
-            id="checkoutModal"
-        >
-
+        <!-- CHECKOUT MODAL -->
+        <div class="modal" id="checkoutModal">
             <div class="modal-content checkout-content">
 
-                <button
-                    type="button"
-                    class="modal-close"
-                    id="checkoutClose"
-                    aria-label="Close checkout"
-                >
-                    ×
-                </button>
-
+                <button type="button" class="modal-close" id="checkoutClose"
+                    aria-label="Close checkout">×</button>
 
                 <div class="checkout-header">
-
-                    <p class="eyebrow">
-                        COMPLETE YOUR ORDER
-                    </p>
-
-                    <h2>
-                        Checkout
-                    </h2>
-
-                    <p>
-                        Enter your details so the store can
-                        confirm your order and delivery.
-                    </p>
-
+                    <p class="eyebrow">COMPLETE YOUR ORDER</p>
+                    <h2>Checkout</h2>
+                    <p>Enter your details so the store can confirm your order and delivery.</p>
                 </div>
-
 
                 <form id="checkoutForm">
 
                     <div class="form-grid">
-
                         <div class="form-group">
-
-                            <label for="customerName">
-                                Full Name *
-                            </label>
-
-                            <input
-                                type="text"
-                                id="customerName"
-                                required
-                            >
-
+                            <label for="customerName">Full Name *</label>
+                            <input type="text" id="customerName" required>
                         </div>
 
-
                         <div class="form-group">
-
-                            <label for="customerPhone">
-                                Phone Number *
-                            </label>
-
-                            <input
-                                type="tel"
-                                id="customerPhone"
-                                placeholder="+234..."
-                                required
-                            >
-
+                            <label for="customerPhone">Phone Number *</label>
+                            <input type="tel" id="customerPhone" placeholder="+234..." required>
                         </div>
-
                     </div>
 
-
                     <div class="form-group">
-
-                        <label for="customerEmail">
-                            Email Address
-                        </label>
-
-                        <input
-                            type="email"
-                            id="customerEmail"
-                        >
-
+                        <label for="customerEmail">Email Address</label>
+                        <input type="email" id="customerEmail">
                     </div>
 
-
                     <div class="form-group">
-
-                        <label for="customerAddress">
-                            Delivery Address *
-                        </label>
-
-                        <textarea
-                            id="customerAddress"
-                            rows="3"
-                            required
-                        ></textarea>
-
+                        <label for="customerAddress">Delivery Address *</label>
+                        <textarea id="customerAddress" rows="3" required></textarea>
                     </div>
 
-
                     <div class="form-group">
-
-                        <label for="customerCity">
-                            City *
-                        </label>
-
-                        <input
-                            type="text"
-                            id="customerCity"
-                            placeholder="Lagos, Abuja, etc."
-                            required
-                        >
-
+                        <label for="customerCity">City *</label>
+                        <input type="text" id="customerCity" placeholder="Lagos, Abuja, etc." required>
                     </div>
 
-
                     <div class="form-group">
-
-                        <label for="paymentMethod">
-                            Payment Preference *
-                        </label>
-
-                        <select
-                            id="paymentMethod"
-                            required
-                        >
-
-                            <option value="">
-                                Select payment preference
-                            </option>
-
-                            <option value="Bank Transfer">
-                                Bank Transfer
-                            </option>
-
-                            <option value="Card">
-                                Card
-                            </option>
-
-                            <option value="Pay on Delivery">
-                                Pay on Delivery
-                            </option>
-
+                        <label for="paymentMethod">Payment Preference *</label>
+                        <select id="paymentMethod" required>
+                            <option value="">Select payment preference</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                            <option value="Card">Card</option>
+                            <option value="Pay on Delivery">Pay on Delivery</option>
                         </select>
-
                     </div>
-
 
                     <div class="form-group">
-
-                        <label for="customerNote">
-                            Order Note
-                        </label>
-
-                        <textarea
-                            id="customerNote"
-                            rows="3"
-                            placeholder="Any special instructions?"
-                        ></textarea>
-
+                        <label for="customerNote">Order Note</label>
+                        <textarea id="customerNote" rows="3"
+                            placeholder="Any special instructions?"></textarea>
                     </div>
-
 
                     <div class="checkout-summary">
-
-                        <h3>
-                            Order Summary
-                        </h3>
-
-
+                        <h3>Order Summary</h3>
                         <div id="checkoutItems"></div>
 
-
                         <div class="summary-line">
-
-                            <span>
-                                Subtotal
-                            </span>
-
-                            <strong id="checkoutSubtotal">
-                                ₦0
-                            </strong>
-
+                            <span>Subtotal</span>
+                            <strong id="checkoutSubtotal">₦0</strong>
                         </div>
 
-
                         <div class="summary-line">
-
-                            <span>
-                                Delivery
-                            </span>
-
-                            <strong id="checkoutDelivery">
-                                To be confirmed
-                            </strong>
-
+                            <span>Delivery</span>
+                            <strong id="checkoutDelivery">To be confirmed</strong>
                         </div>
-
 
                         <div class="summary-line total-line">
-
-                            <span>
-                                Total
-                            </span>
-
-                            <strong id="checkoutTotal">
-                                ₦0
-                            </strong>
-
+                            <span>Total</span>
+                            <strong id="checkoutTotal">₦0</strong>
                         </div>
-
                     </div>
-
 
                     <div class="checkout-note">
-
-                        Delivery charges are confirmed by
-                        JUSTMI_LUXURIES based on the delivery
-                        location before the order is finalized.
-
+                        Delivery charges are confirmed by JUSTMI_LUXURIES
+                        based on the delivery location before the order
+                        is finalized.
                     </div>
 
-
-                    <button
-                        type="submit"
-                        class="primary-button checkout-submit"
-                    >
+                    <button type="submit" class="primary-button checkout-submit">
                         Confirm Order
                     </button>
 
                 </form>
-
             </div>
-
         </div>
 
-
-        <!-- ==================================================
-             ORDER CONFIRMATION
-        ================================================== -->
-
-        <div
-            class="modal"
-            id="confirmationModal"
-        >
-
+        <!-- ORDER CONFIRMATION -->
+        <div class="modal" id="confirmationModal">
             <div class="modal-content confirmation-content">
 
-                <div class="confirmation-icon">
-                    ✓
-                </div>
+                <div class="confirmation-icon">✓</div>
 
-
-                <p class="eyebrow">
-                    ORDER RECEIVED
-                </p>
-
-
-                <h2>
-                    Thank You
-                </h2>
-
+                <p class="eyebrow">ORDER RECEIVED</p>
+                <h2>Thank You</h2>
 
                 <p>
-                    Your order details have been prepared.
-                    Send the order to JUSTMI_LUXURIES on
-                    WhatsApp so the store can confirm your
-                    order and delivery.
+                    Your order details have been prepared. Send the order
+                    to JUSTMI_LUXURIES on WhatsApp so the store can confirm
+                    your order and delivery.
                 </p>
 
-
                 <div class="order-reference-box">
+                    <span>ORDER REFERENCE</span>
+                    <strong id="orderReference">JML-000000-0000</strong>
 
-                    <span>
-                        ORDER REFERENCE
-                    </span>
+                    <span>DATE</span>
+                    <strong id="orderDate">-</strong>
 
-                    <strong id="orderReference">
-                        JML-000000-0000
-                    </strong>
-
-
-                    <span>
-                        DATE
-                    </span>
-
-                    <strong id="orderDate">
-                        -
-                    </strong>
-
-
-                    <span>
-                        NIGERIA TIME
-                    </span>
-
-                    <strong id="orderTime">
-                        -
-                    </strong>
-
+                    <span>NIGERIA TIME</span>
+                    <strong id="orderTime">-</strong>
                 </div>
 
-
-                <button
-                    type="button"
-                    class="primary-button"
-                    id="sendOrderWhatsApp"
-                >
+                <button type="button" class="primary-button" id="sendOrderWhatsApp">
                     Send Order On WhatsApp
                 </button>
 
-
-                <button
-                    type="button"
-                    class="secondary-button"
-                    id="finishOrder"
-                >
+                <button type="button" class="secondary-button" id="finishOrder">
                     Finish
                 </button>
 
             </div>
-
         </div>
-
 
     </main>
 
-
-    <!-- ==================================================
-         FOOTER
-    ================================================== -->
-
+    <!-- FOOTER -->
     <footer class="site-footer">
-
         <div class="footer-inner">
 
-
             <div class="footer-column">
-
                 <div class="footer-brand">
                     JUSTMI
-                    <span>
-                        LUXURIES
-                    </span>
+                    <span>LUXURIES</span>
                 </div>
 
                 <p>
-                    Elegant fashion for women and men who
-                    appreciate confidence, quality and timeless style.
+                    Elegant fashion for women and men who appreciate
+                    confidence, quality and timeless style.
                 </p>
-
             </div>
 
-
             <div class="footer-column">
-
-                <h4>
-                    CONTACT
-                </h4>
-
+                <h4>CONTACT</h4>
+                <p>Lagos • Abuja, Nigeria</p>
+                <p><a href="mailto:Nyaborj@gmail.com">Nyaborj@gmail.com</a></p>
                 <p>
-                    Lagos • Abuja, Nigeria
-                </p>
-
-                <p>
-                    <a href="mailto:Nyaborj@gmail.com">
-                        Nyaborj@gmail.com
-                    </a>
-                </p>
-
-                <p>
-                    <a
-                        href="https://wa.me/2348129422499"
-                        target="_blank"
-                        rel="noopener"
-                    >
+                    <a href="https://wa.me/2348129422499" target="_blank" rel="noopener">
                         WhatsApp: +234 812 942 2499
                     </a>
                 </p>
-
             </div>
 
-
             <div class="footer-column">
-
-                <h4>
-                    EXPLORE
-                </h4>
-
-                <p>
-                    <a href="#home">
-                        Home
-                    </a>
-                </p>
-
-                <p>
-                    <a href="#women">
-                        Women
-                    </a>
-                </p>
-
-                <p>
-                    <a href="#men">
-                        Men
-                    </a>
-                </p>
-
-                <p>
-                    <a href="#shop">
-                        Shop
-                    </a>
-                </p>
-
-                <p>
-                    <a href="#testimonials">
-                        Experiences
-                    </a>
-                </p>
-
+                <h4>EXPLORE</h4>
+                <p><a href="#home">Home</a></p>
+                <p><a href="#women">Women</a></p>
+                <p><a href="#men">Men</a></p>
+                <p><a href="#shop">Shop</a></p>
+                <p><a href="#wishlist">Wishlist</a></p>
+                <p><a href="#size-guide">Size Guide</a></p>
+                <p><a href="#track-order">Track Order</a></p>
+                <p><a href="#testimonials">Experiences</a></p>
+                <p><a href="#policies">Store Policies</a></p>
             </div>
 
         </div>
 
-
         <div class="footer-bottom">
-
             <span>
                 © <span id="currentYear"></span>
                 JUSTMI_LUXURIES. All rights reserved.
             </span>
 
-
-            <span class="powered-by">
-                POWERED BY FOCUS PROFESSIONALS
-            </span>
-
+            <span class="powered-by">POWERED BY FOCUS PROFESSIONALS</span>
         </div>
-
     </footer>
 
-
-    <!-- ==================================================
-         SCREEN OVERLAY
-    ================================================== -->
-
-    <div
-        class="screen-overlay"
-        id="screenOverlay"
-    ></div>
-
+    <div class="screen-overlay" id="screenOverlay"></div>
 
     <script src="script.js"></script>
+<script src="customer-auth.js"></script>
+<script src="customer-chat.js"></script>
+<script src="order-tracker.js"></script>
 
 </body>
 </html>

@@ -1,208 +1,425 @@
-/* =====================================================
+
+/* ============================================================
    JUSTMI_LUXURIES
-   SCRIPT PART 1: PRODUCTS AND NIGERIA DATE/TIME
-===================================================== */
+   COMPLETE CUSTOMER STOREFRONT SCRIPT
+   Backend: Node.js + Neon PostgreSQL
+   Currency: Nigerian Naira
+   Timezone: Africa/Lagos
+
+   FEATURES:
+   - Live products from backend
+   - Product search and category filters
+   - Stock availability checks
+   - Product sizes
+   - Shopping bag and quantity controls
+   - Wishlist
+   - Checkout and order submission
+   - WhatsApp order confirmation
+   - Public order tracking
+   - Customer testimonials
+   - Nigeria date and time
+============================================================ */
 
 (() => {
     "use strict";
 
-    const WHATSAPP_NUMBER = "2348129422499";
-    const CURRENCY = "NGN";
+    // ========================================================
+    // CONFIGURATION
+    // ========================================================
 
-    const money = (amount) =>
-        new Intl.NumberFormat("en-NG", {
+    const API_BASE = window.JUSTMI_API_BASE || "http://localhost:5000/api";
+
+    const PRODUCTS_API = `${API_BASE}/products`;
+    const ORDERS_API = `${API_BASE}/orders`;
+    const TESTIMONIALS_API = `${API_BASE}/testimonials`;
+
+    const WHATSAPP_NUMBER = "2348129422499";
+
+    const CURRENCY = "NGN";
+    const TIME_ZONE = "Africa/Lagos";
+
+    const CART_KEY = "justmiCart";
+    const WISHLIST_KEY = "justmiWishlist";
+    const ORDERS_KEY = "justmiOrders";
+
+    const FALLBACK_IMAGE =
+        "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85";
+
+    // ========================================================
+    // STATE
+    // ========================================================
+
+    let products = [];
+    let cart = loadStorage(CART_KEY, []);
+    let wishlist = loadStorage(WISHLIST_KEY, []);
+
+    let activeFilter = "all";
+    let searchTerm = "";
+
+    let selectedProduct = null;
+    let selectedOrder = null;
+
+    let isSubmittingOrder = false;
+
+    // ========================================================
+    // HELPERS
+    // ========================================================
+
+    function $(id) {
+        return document.getElementById(id);
+    }
+
+    function loadStorage(key, fallback) {
+        try {
+            const value = JSON.parse(localStorage.getItem(key));
+            return Array.isArray(value) ? value : fallback;
+        } catch {
+            return fallback;
+        }
+    }
+
+    function saveStorage(key, value) {
+        localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function money(value) {
+        return new Intl.NumberFormat("en-NG", {
             style: "currency",
             currency: CURRENCY,
             maximumFractionDigits: 0
-        }).format(amount);
-
-    const nigeriaDateTime = () => {
-        const now = new Date();
-
-        const date = new Intl.DateTimeFormat("en-NG", {
-            timeZone: "Africa/Lagos",
-            weekday: "long",
-            day: "numeric",
-            month: "long",
-            year: "numeric"
-        }).format(now);
-
-        const time = new Intl.DateTimeFormat("en-NG", {
-            timeZone: "Africa/Lagos",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-            hour12: true
-        }).format(now);
-
-        const dateElement = document.getElementById("nigeriaDate");
-        const timeElement = document.getElementById("nigeriaTime");
-
-        if (dateElement) dateElement.textContent = date;
-        if (timeElement) timeElement.textContent = time;
-    };
-
-    nigeriaDateTime();
-    setInterval(nigeriaDateTime, 1000);
-
-    const products = [
-        {
-            id: 1,
-            name: "Elegant Evening Gown",
-            category: "women",
-            price: 85000,
-            description: "An elegant statement gown for special occasions and memorable evenings.",
-            image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=700",
-            sizes: ["S", "M", "L", "XL"]
-        },
-        {
-            id: 2,
-            name: "Classic Women's Dress",
-            category: "women",
-            price: 65000,
-            description: "A beautifully styled dress for a refined everyday look.",
-            image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=700",
-            sizes: ["S", "M", "L", "XL"]
-        },
-        {
-            id: 3,
-            name: "Men's Smart Shirt",
-            category: "men",
-            price: 45000,
-            description: "A smart and versatile shirt suitable for work and social occasions.",
-            image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=700",
-            sizes: ["S", "M", "L", "XL", "XXL"]
-        },
-        {
-            id: 4,
-            name: "Men's Casual Outfit",
-            category: "men",
-            price: 55000,
-            description: "A relaxed outfit designed for effortless everyday style.",
-            image: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=700",
-            sizes: ["S", "M", "L", "XL"]
-        },
-        {
-            id: 5,
-            name: "Luxury Handbag",
-            category: "bags",
-            price: 70000,
-            description: "A stylish handbag to complement your favourite outfits.",
-            image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700",
-            sizes: ["One Size"]
-        },
-        {
-            id: 6,
-            name: "Classic Shoulder Bag",
-            category: "bags",
-            price: 60000,
-            description: "A timeless shoulder bag for everyday elegance.",
-            image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=700",
-            sizes: ["One Size"]
-        },
-        {
-            id: 7,
-            name: "Elegant Women's Heels",
-            category: "shoes",
-            price: 48000,
-            description: "Elegant heels designed to complete your occasion look.",
-            image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=700",
-            sizes: ["36", "37", "38", "39", "40", "41"]
-        },
-        {
-            id: 8,
-            name: "Classic Fashion Sneakers",
-            category: "shoes",
-            price: 52000,
-            description: "Comfortable and stylish sneakers for everyday wear.",
-            image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700",
-            sizes: ["36", "37", "38", "39", "40", "41", "42"]
-        },
-        {
-            id: 9,
-            name: "Fashion Accessories Set",
-            category: "accessories",
-            price: 25000,
-            description: "A versatile accessory set to add a finishing touch to your style.",
-            image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700",
-            sizes: ["One Size"]
-        },
-        {
-            id: 10,
-            name: "Elegant Wristwatch",
-            category: "accessories",
-            price: 38000,
-            description: "A classic timepiece for a polished and sophisticated look.",
-            image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700",
-            sizes: ["One Size"]
-        }
-    ];
-
-    window.justmiProducts = products;
-    window.justmiMoney = money;
-    window.justmiWhatsApp = WHATSAPP_NUMBER;
-
-})();
-/* =====================================================
-   SCRIPT PART 2: PRODUCT DISPLAY AND PRODUCT DETAILS
-===================================================== */
-
-(() => {
-    "use strict";
-
-    const products = window.justmiProducts;
-    const money = window.justmiMoney;
-
-    const productGrid = document.getElementById("productGrid");
-    const productCount = document.getElementById("productCount");
-    const searchInput = document.getElementById("productSearch");
-
-    const modal = document.getElementById("productModal");
-    const modalImage = document.getElementById("modalProductImage");
-    const modalName = document.getElementById("modalProductName");
-    const modalPrice = document.getElementById("modalProductPrice");
-    const modalDescription = document.getElementById("modalProductDescription");
-    const modalSize = document.getElementById("modalSize");
-    const modalAdd = document.getElementById("modalAddToCart");
-    const modalOrder = document.getElementById("modalOrder");
-    const modalReviews = document.getElementById("productReviews");
-
-    let activeFilter = "all";
-    let currentProduct = null;
-
-    const fallbackImage =
-        "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700";
-
-    function safeImage(image) {
-        return image || fallbackImage;
+        }).format(Number(value) || 0);
     }
 
-    function renderProducts() {
-        if (!productGrid) return;
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
+    }
 
-        const searchTerm = searchInput
-            ? searchInput.value.trim().toLowerCase()
-            : "";
+    function safeImage(url) {
+        if (!url) return FALLBACK_IMAGE;
 
-        const filtered = products.filter(product => {
+        try {
+            const parsed = new URL(url, window.location.href);
+
+            if (["http:", "https:"].includes(parsed.protocol)) {
+                return parsed.href;
+            }
+        } catch {
+            return FALLBACK_IMAGE;
+        }
+
+        return FALLBACK_IMAGE;
+    }
+
+    function normalizeText(value) {
+        return String(value || "").trim().toLowerCase();
+    }
+
+    function showMessage(element, message, type = "") {
+        if (!element) return;
+
+        element.textContent = message;
+        element.className = "account-message";
+
+        if (type) {
+            element.classList.add(type);
+        }
+    }
+
+    async function apiRequest(url, options = {}) {
+        const response = await fetch(url, {
+            ...options,
+            headers: {
+                "Content-Type": "application/json",
+                ...(options.headers || {})
+            }
+        });
+
+        let data = {};
+
+        try {
+            data = await response.json();
+        } catch {
+            data = {};
+        }
+
+        if (!response.ok || data.success === false) {
+            throw new Error(
+                data.message ||
+                data.error ||
+                `Request failed (${response.status})`
+            );
+        }
+
+        return data;
+    }
+
+    function getCustomerToken() {
+        if (typeof window.justmiCustomerToken === "function") {
+            return window.justmiCustomerToken() || "";
+        }
+
+        return localStorage.getItem("justmiCustomerToken") || "";
+    }
+
+    function getCustomer() {
+        if (typeof window.justmiCustomer === "function") {
+            return window.justmiCustomer();
+        }
+
+        try {
+            return JSON.parse(
+                localStorage.getItem("justmiCustomer") || "null"
+            );
+        } catch {
+            return null;
+        }
+    }
+
+    function customerHeaders() {
+        const token = getCustomerToken();
+
+        return token
+            ? { Authorization: `Bearer ${token}` }
+            : {};
+    }
+
+    function normalizeProduct(product) {
+        return {
+            id: Number(product.id),
+            name: product.name || "Untitled Product",
+            description: product.description || "",
+            price: Number(product.price) || 0,
+            image: safeImage(product.image_url || product.image),
+            tag: product.tag || "",
+            sizes: Array.isArray(product.sizes)
+                ? product.sizes
+                : [],
+            stock: Math.max(0, Number(product.stock_quantity) || 0),
+            isActive: product.is_active !== false,
+            categoryId: product.category_id,
+            categoryName: product.category_name || "",
+            categorySlug: normalizeText(product.category_slug),
+            featured: Boolean(product.is_featured)
+        };
+    }
+
+    function getProduct(productId) {
+        return products.find(
+            product => Number(product.id) === Number(productId)
+        );
+    }
+
+    function getCartQuantity(productId) {
+        return cart
+            .filter(item => Number(item.product_id) === Number(productId))
+            .reduce((total, item) => total + Number(item.quantity || 0), 0);
+    }
+
+    function getCartSubtotal() {
+        return cart.reduce((total, item) => {
+            return total + (Number(item.price) * Number(item.quantity));
+        }, 0);
+    }
+
+    function getCartCount() {
+        return cart.reduce(
+            (total, item) => total + Number(item.quantity || 0),
+            0
+        );
+    }
+
+    function formatDate(dateValue) {
+        if (!dateValue) return "-";
+
+        const date = new Date(dateValue);
+
+        if (Number.isNaN(date.getTime())) return "-";
+
+        return new Intl.DateTimeFormat("en-NG", {
+            dateStyle: "medium",
+            timeZone: TIME_ZONE
+        }).format(date);
+    }
+
+    function formatTime(dateValue) {
+        if (!dateValue) return "-";
+
+        const date = new Date(dateValue);
+
+        if (Number.isNaN(date.getTime())) return "-";
+
+        return new Intl.DateTimeFormat("en-NG", {
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true,
+            timeZone: TIME_ZONE
+        }).format(date);
+    }
+
+    // ========================================================
+    // NIGERIA DATE AND TIME
+    // ========================================================
+
+    function updateNigeriaClock() {
+        const now = new Date();
+
+        if ($("nigeriaDate")) {
+            $("nigeriaDate").textContent =
+                new Intl.DateTimeFormat("en-NG", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                    timeZone: TIME_ZONE
+                }).format(now);
+        }
+
+        if ($("nigeriaTime")) {
+            $("nigeriaTime").textContent =
+                new Intl.DateTimeFormat("en-NG", {
+                    hour: "numeric",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: true,
+                    timeZone: TIME_ZONE
+                }).format(now);
+        }
+    }
+
+    updateNigeriaClock();
+    setInterval(updateNigeriaClock, 1000);
+
+    if ($("currentYear")) {
+        $("currentYear").textContent =
+            new Date().getFullYear();
+    }
+
+    // ========================================================
+    // LOAD PRODUCTS
+    // ========================================================
+
+    async function loadProducts() {
+        const grid = $("productGrid");
+
+        if (grid) {
+            grid.innerHTML =
+                '<div class="empty-state"><p>Loading our collection...</p></div>';
+        }
+
+        try {
+            const data = await apiRequest(PRODUCTS_API);
+
+            const list = Array.isArray(data)
+                ? data
+                : data.products || data.data || [];
+
+            products = list
+                .map(normalizeProduct)
+                .filter(product => product.isActive);
+
+            renderProducts();
+            renderWishlist();
+            renderCart();
+
+        } catch (error) {
+            console.error("Product loading error:", error);
+
+            if (grid) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <h3>Our collection is temporarily unavailable</h3>
+                        <p>${escapeHTML(error.message)}</p>
+                        <button type="button" class="secondary-button"
+                            onclick="location.reload()">
+                            Try Again
+                        </button>
+                    </div>
+                `;
+            }
+
+            if ($("productCount")) {
+                $("productCount").textContent = "0 items";
+            }
+        }
+    }
+
+    // ========================================================
+    // PRODUCT FILTERING
+    // ========================================================
+
+    function productMatchesFilter(product, filter) {
+        if (filter === "all") return true;
+
+        const category = normalizeText(product.categorySlug);
+        const name = normalizeText(product.name);
+        const tag = normalizeText(product.tag);
+
+        if (filter === "women" || filter === "men") {
+            return category.includes(filter) ||
+                name.includes(filter) ||
+                tag.includes(filter);
+        }
+
+        if (filter === "shoes") {
+            return category.includes("shoe") ||
+                name.includes("shoe") ||
+                name.includes("heel");
+        }
+
+        if (filter === "bags") {
+            return category.includes("bag") ||
+                name.includes("bag");
+        }
+
+        if (filter === "accessories") {
+            return category.includes("accessor") ||
+                name.includes("accessor") ||
+                category.includes("bag") ||
+                category.includes("shoe");
+        }
+
+        return category === filter;
+    }
+
+    function getFilteredProducts() {
+        return products.filter(product => {
             const matchesFilter =
-                activeFilter === "all" ||
-                product.category === activeFilter;
+                productMatchesFilter(product, activeFilter);
+
+            const searchable = [
+                product.name,
+                product.description,
+                product.categoryName,
+                product.categorySlug,
+                product.tag
+            ].join(" ").toLowerCase();
 
             const matchesSearch =
-                product.name.toLowerCase().includes(searchTerm) ||
-                product.description.toLowerCase().includes(searchTerm);
+                searchable.includes(searchTerm);
 
             return matchesFilter && matchesSearch;
         });
+    }
 
-        if (productCount) {
-            productCount.textContent =
-                `${filtered.length} item${filtered.length === 1 ? "" : "s"}`;
+    function renderProducts() {
+        const grid = $("productGrid");
+        if (!grid) return;
+
+        const filtered = getFilteredProducts();
+
+        if ($("productCount")) {
+            $("productCount").textContent =
+                `${filtered.length} ${filtered.length === 1 ? "item" : "items"}`;
         }
 
         if (!filtered.length) {
-            productGrid.innerHTML = `
+            grid.innerHTML = `
                 <div class="empty-state">
                     <h3>No products found</h3>
                     <p>Try another search or category.</p>
@@ -211,148 +428,64 @@
             return;
         }
 
-        productGrid.innerHTML = filtered.map(product => `
-            <article class="product-card">
-                <div class="product-image-wrap">
-                    <img
-                        class="product-image"
-                        src="${safeImage(product.image)}"
-                        alt="${product.name}"
-                        loading="lazy"
-                    >
-                </div>
+        grid.innerHTML = filtered.map(product => {
+            const saved = wishlist.includes(product.id);
+            const outOfStock = product.stock <= 0;
 
-                <div class="product-info">
-                    <span class="product-category">
-                        ${product.category}
-                    </span>
-
-                    <h3>${product.name}</h3>
-
-                    <p class="product-price">
-                        ${money(product.price)}
-                    </p>
-
-                    <div class="product-actions">
-                        <button
-                            type="button"
-                            class="view-product"
-                            data-product-id="${product.id}"
+            return `
+                <article class="product-card">
+                    <div class="product-image-wrap"
+                        data-product="${product.id}">
+                        <img
+                            src="${escapeHTML(product.image)}"
+                            alt="${escapeHTML(product.name)}"
+                            loading="lazy"
+                            onerror="this.src='${FALLBACK_IMAGE}'"
                         >
-                            VIEW DETAILS
-                        </button>
 
-                        <button
-                            type="button"
-                            class="add-product"
-                            data-product-id="${product.id}"
-                        >
-                            ADD TO BAG
+                        ${product.tag
+                            ? `<span class="product-tag">${escapeHTML(product.tag)}</span>`
+                            : ""}
+
+                        <button type="button"
+                            class="wishlist-button ${saved ? "active" : ""}"
+                            data-wishlist="${product.id}"
+                            aria-label="Save to wishlist">
+                            ${saved ? "♥" : "♡"}
                         </button>
                     </div>
-                </div>
-            </article>
-        `).join("");
 
-        productGrid.querySelectorAll(".product-image").forEach(image => {
-            image.addEventListener("error", () => {
-                image.onerror = null;
-                image.src = fallbackImage;
-            });
-        });
-    }
+                    <div class="product-card-info">
+                        <p class="product-category">
+                            ${escapeHTML(product.categoryName)}
+                        </p>
 
-    function openProduct(product) {
-        if (!product || !modal) return;
+                        <h3>${escapeHTML(product.name)}</h3>
 
-        currentProduct = product;
-        window.currentJustmiProduct = product;
+                        <p class="product-price">${money(product.price)}</p>
 
-        if (modalImage) {
-            modalImage.src = safeImage(product.image);
-            modalImage.alt = product.name;
+                        <p class="product-stock">
+                            ${outOfStock
+                                ? "Currently unavailable"
+                                : `${product.stock} available`}
+                        </p>
 
-            modalImage.onerror = () => {
-                modalImage.onerror = null;
-                modalImage.src = fallbackImage;
-            };
-        }
-
-        if (modalName) modalName.textContent = product.name;
-        if (modalPrice) modalPrice.textContent = money(product.price);
-        if (modalDescription) {
-            modalDescription.textContent = product.description;
-        }
-
-        if (modalSize) {
-            modalSize.innerHTML = product.sizes.map(size =>
-                `<option value="${size}">${size}</option>`
-            ).join("");
-        }
-
-        if (modalReviews) {
-            modalReviews.innerHTML = `
-                <h3>Customer Reviews</h3>
-                <p>No reviews have been submitted for this product yet.</p>
+                        <button type="button"
+                            class="primary-button product-view-button"
+                            data-view-product="${product.id}">
+                            ${outOfStock ? "View Details" : "View Product"}
+                        </button>
+                    </div>
+                </article>
             `;
-        }
-
-        modal.classList.add("active");
-        document.body.style.overflow = "hidden";
+        }).join("");
     }
 
-    function closeProduct() {
-        if (modal) modal.classList.remove("active");
-        document.body.style.overflow = "";
-        currentProduct = null;
-        window.currentJustmiProduct = null;
-    }
+    // ========================================================
+    // FILTER AND SEARCH EVENTS
+    // ========================================================
 
-    if (productGrid) {
-        productGrid.addEventListener("click", event => {
-            const viewButton = event.target.closest(".view-product");
-            const addButton = event.target.closest(".add-product");
-
-            if (viewButton) {
-                const product = products.find(
-                    item => item.id === Number(viewButton.dataset.productId)
-                );
-
-                openProduct(product);
-            }
-
-            if (addButton) {
-                const product = products.find(
-                    item => item.id === Number(addButton.dataset.productId)
-                );
-
-                if (product && window.justmiAddToCart) {
-                    window.justmiAddToCart(product);
-                } else if (product) {
-                    openProduct(product);
-                }
-            }
-        });
-    }
-
-    if (searchInput) {
-        searchInput.addEventListener("input", renderProducts);
-    }
-
-    document.querySelectorAll(".filter-button").forEach(button => {
-        button.addEventListener("click", () => {
-            activeFilter = button.dataset.filter || "all";
-
-            document.querySelectorAll(".filter-button").forEach(item => {
-                item.classList.remove("active");
-            });
-
-            button.classList.add("active");
-            renderProducts();
-        });
-    });
-
-    document.querySelectorAll(".filter-link").forEach(button => {
+    document.querySelectorAll("[data-filter]").forEach(button => {
         button.addEventListener("click", () => {
             activeFilter = button.dataset.filter || "all";
 
@@ -365,707 +498,1096 @@
 
             renderProducts();
 
-            document.getElementById("shop")?.scrollIntoView({
-                behavior: "smooth"
-            });
+            if (button.classList.contains("filter-link")) {
+                document.querySelector("#shop")?.scrollIntoView({
+                    behavior: "smooth"
+                });
+            }
         });
     });
 
-    if (modalAdd) {
-        modalAdd.addEventListener("click", () => {
-            if (currentProduct && window.justmiAddToCart) {
-                window.justmiAddToCart(
-                    currentProduct,
-                    modalSize ? modalSize.value : "One Size"
-                );
-
-                closeProduct();
-            }
-        });
-    }
-
-    if (modalOrder) {
-        modalOrder.addEventListener("click", () => {
-            if (!currentProduct) return;
-
-            if (window.justmiAddToCart) {
-                window.justmiAddToCart(
-                    currentProduct,
-                    modalSize ? modalSize.value : "One Size"
-                );
-
-                closeProduct();
-
-                window.justmiOpenCart?.();
-            }
-        });
-    }
-
-    document.getElementById("productModalClose")
-        ?.addEventListener("click", closeProduct);
-
-    modal?.addEventListener("click", event => {
-        if (event.target === modal) closeProduct();
+    $("productSearch")?.addEventListener("input", event => {
+        searchTerm = normalizeText(event.target.value);
+        renderProducts();
     });
 
-    renderProducts();
+    // ========================================================
+    // WISHLIST
+    // ========================================================
 
-})();
-/* =====================================================
-   SCRIPT PART 3: SHOPPING BAG AND CART CALCULATIONS
-===================================================== */
+    function toggleWishlist(productId) {
+        productId = Number(productId);
 
-(() => {
-    "use strict";
-
-    const money = window.justmiMoney;
-
-    const cartDrawer = document.getElementById("cartDrawer");
-    const cartItems = document.getElementById("cartItems");
-    const cartCount = document.getElementById("cartCount");
-    const cartItemCount = document.getElementById("cartItemCount");
-
-    const subtotalElement = document.getElementById("cartSubtotal");
-    const deliveryElement = document.getElementById("cartDelivery");
-    const totalElement = document.getElementById("cartTotal");
-
-    const overlay = document.getElementById("screenOverlay");
-
-    let cart = [];
-
-    try {
-        const savedCart = JSON.parse(localStorage.getItem("justmiCart"));
-        if (Array.isArray(savedCart)) cart = savedCart;
-    } catch (error) {
-        cart = [];
-    }
-
-    function saveCart() {
-        localStorage.setItem("justmiCart", JSON.stringify(cart));
-    }
-
-    function getItemCount() {
-        return cart.reduce((total, item) => total + item.quantity, 0);
-    }
-
-    function getSubtotal() {
-        return cart.reduce(
-            (total, item) => total + item.price * item.quantity,
-            0
-        );
-    }
-
-    function renderCart() {
-        const count = getItemCount();
-        const subtotal = getSubtotal();
-
-        if (cartCount) cartCount.textContent = count;
-        if (cartItemCount) {
-            cartItemCount.textContent = `${count} item${count === 1 ? "" : "s"}`;
+        if (wishlist.includes(productId)) {
+            wishlist = wishlist.filter(id => id !== productId);
+        } else {
+            wishlist.push(productId);
         }
 
-        if (subtotalElement) {
-            subtotalElement.textContent = money(subtotal);
+        saveStorage(WISHLIST_KEY, wishlist);
+
+        renderProducts();
+        renderWishlist();
+    }
+
+    function renderWishlist() {
+        const grid = $("wishlistGrid");
+        if (!grid) return;
+
+        const savedProducts = wishlist
+            .map(id => getProduct(id))
+            .filter(Boolean);
+
+        if ($("wishlistCount")) {
+            $("wishlistCount").textContent = savedProducts.length;
         }
 
-        if (deliveryElement) {
-            deliveryElement.textContent = "To be confirmed";
+        if ($("wishlistItemCount")) {
+            $("wishlistItemCount").textContent = savedProducts.length;
         }
 
-        if (totalElement) {
-            totalElement.textContent = money(subtotal);
-        }
-
-        if (!cartItems) return;
-
-        if (!cart.length) {
-            cartItems.innerHTML = `
+        if (!savedProducts.length) {
+            grid.innerHTML = `
                 <div class="empty-state">
-                    <h3>Your bag is empty</h3>
-                    <p>Add something beautiful to get started.</p>
+                    <h3>Your wishlist is waiting</h3>
+                    <p>Tap the heart on a product to save it here.</p>
                 </div>
             `;
             return;
         }
 
-        cartItems.innerHTML = cart.map(item => `
-            <div class="cart-item">
-                <img src="${item.image}" alt="${item.name}">
-
-                <div>
-                    <h3>${item.name}</h3>
-
-                    <p class="cart-item-price">
-                        ${money(item.price)}
-                    </p>
-
-                    <p>Size: ${item.size || "One Size"}</p>
-
-                    <div class="cart-quantity">
-                        <button
-                            type="button"
-                            data-action="decrease"
-                            data-id="${item.id}"
-                            data-size="${item.size}"
-                        >−</button>
-
-                        <span>${item.quantity}</span>
-
-                        <button
-                            type="button"
-                            data-action="increase"
-                            data-id="${item.id}"
-                            data-size="${item.size}"
-                        >+</button>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="cart-remove"
-                        data-action="remove"
-                        data-id="${item.id}"
-                        data-size="${item.size}"
-                    >Remove</button>
+        grid.innerHTML = savedProducts.map(product => `
+            <article class="product-card">
+                <div class="product-image-wrap">
+                    <img src="${escapeHTML(product.image)}"
+                        alt="${escapeHTML(product.name)}"
+                        loading="lazy">
                 </div>
-            </div>
-        `).join("");
 
-        cartItems.querySelectorAll("img").forEach(image => {
-            image.addEventListener("error", () => {
-                image.onerror = null;
-                image.src =
-                    "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700";
-            });
-        });
+                <div class="product-card-info">
+                    <h3>${escapeHTML(product.name)}</h3>
+                    <p class="product-price">${money(product.price)}</p>
+
+                    <button type="button"
+                        class="primary-button"
+                        data-view-product="${product.id}">
+                        View Product
+                    </button>
+
+                    <button type="button"
+                        class="secondary-button"
+                        data-wishlist="${product.id}">
+                        Remove From Wishlist
+                    </button>
+                </div>
+            </article>
+        `).join("");
     }
 
-    function addToCart(product, size = "One Size") {
+    // ========================================================
+    // PRODUCT MODAL
+    // ========================================================
+
+    function openProductModal(productId) {
+        const product = getProduct(productId);
         if (!product) return;
 
-        const existing = cart.find(
-            item => item.id === product.id && item.size === size
+        selectedProduct = product;
+
+        if ($("modalProductImage")) {
+            $("modalProductImage").src = product.image;
+            $("modalProductImage").alt = product.name;
+        }
+
+        if ($("modalProductName")) {
+            $("modalProductName").textContent = product.name;
+        }
+
+        if ($("modalProductPrice")) {
+            $("modalProductPrice").textContent = money(product.price);
+        }
+
+        if ($("modalProductDescription")) {
+            $("modalProductDescription").textContent =
+                product.description;
+        }
+
+        const sizeSelect = $("modalSize");
+
+        if (sizeSelect) {
+            const sizes = product.sizes.length
+                ? product.sizes
+                : ["One Size"];
+
+            sizeSelect.innerHTML = sizes.map(size => `
+                <option value="${escapeHTML(size)}">
+                    ${escapeHTML(size)}
+                </option>
+            `).join("");
+        }
+
+        if ($("modalAddToCart")) {
+            $("modalAddToCart").disabled = product.stock <= 0;
+            $("modalAddToCart").textContent =
+                product.stock <= 0 ? "Out Of Stock" : "Add To Shopping Bag";
+        }
+
+        if ($("modalOrder")) {
+            $("modalOrder").disabled = product.stock <= 0;
+        }
+
+        if ($("modalWishlistButton")) {
+            $("modalWishlistButton").textContent =
+                wishlist.includes(product.id)
+                    ? "♥ Saved To Wishlist"
+                    : "♡ Save To Wishlist";
+        }
+
+        if ($("productReviews")) {
+            $("productReviews").innerHTML = `
+                <p>Customer reviews will appear here when available.</p>
+            `;
+        }
+
+        $("productModal")?.classList.add("active");
+        document.body.classList.add("modal-open");
+    }
+
+    function closeProductModal() {
+        $("productModal")?.classList.remove("active");
+        document.body.classList.remove("modal-open");
+        selectedProduct = null;
+    }
+
+    $("productModalClose")?.addEventListener(
+        "click",
+        closeProductModal
+    );
+
+    $("modalAddToCart")?.addEventListener("click", () => {
+        if (!selectedProduct) return;
+
+        const size = $("modalSize")?.value || "One Size";
+
+        if (addToCart(selectedProduct, size)) {
+            closeProductModal();
+            openCart();
+        }
+    });
+
+    $("modalOrder")?.addEventListener("click", () => {
+        if (!selectedProduct) return;
+
+        const size = $("modalSize")?.value || "One Size";
+
+        if (addToCart(selectedProduct, size)) {
+            closeProductModal();
+            openCart();
+            openCheckout();
+        }
+    });
+
+    $("modalWishlistButton")?.addEventListener("click", () => {
+        if (!selectedProduct) return;
+
+        toggleWishlist(selectedProduct.id);
+
+        $("modalWishlistButton").textContent =
+            wishlist.includes(selectedProduct.id)
+                ? "♥ Saved To Wishlist"
+                : "♡ Save To Wishlist";
+    });
+
+    // ========================================================
+    // SHOPPING BAG
+    // ========================================================
+
+    function addToCart(product, size) {
+        const alreadyInCart = getCartQuantity(product.id);
+
+        if (product.stock <= 0) {
+            alert("Sorry, this product is currently out of stock.");
+            return false;
+        }
+
+        if (alreadyInCart >= product.stock) {
+            alert("You have reached the available stock quantity.");
+            return false;
+        }
+
+        const existing = cart.find(item =>
+            Number(item.product_id) === Number(product.id) &&
+            String(item.size) === String(size)
         );
 
         if (existing) {
+            if (alreadyInCart + 1 > product.stock) {
+                alert("There is not enough stock for this quantity.");
+                return false;
+            }
+
             existing.quantity += 1;
         } else {
             cart.push({
-                id: product.id,
+                product_id: product.id,
                 name: product.name,
                 price: product.price,
                 image: product.image,
                 size: size,
-                quantity: 1
+                quantity: 1,
+                stock: product.stock
             });
         }
 
-        saveCart();
+        saveStorage(CART_KEY, cart);
         renderCart();
-        openCart();
+
+        return true;
     }
 
-    function updateQuantity(id, size, change) {
-        const item = cart.find(
-            product => product.id === id && product.size === size
+    function changeCartQuantity(productId, size, change) {
+        const item = cart.find(entry =>
+            Number(entry.product_id) === Number(productId) &&
+            String(entry.size) === String(size)
         );
 
         if (!item) return;
 
-        item.quantity += change;
+        const product = getProduct(productId);
+        const stock = product ? product.stock : Number(item.stock || 0);
 
-        if (item.quantity <= 0) {
-            cart = cart.filter(
-                product => !(product.id === id && product.size === size)
-            );
-        }
+        const totalForProduct = getCartQuantity(productId);
 
-        saveCart();
-        renderCart();
-    }
-
-    function removeItem(id, size) {
-        cart = cart.filter(
-            product => !(product.id === id && product.size === size)
-        );
-
-        saveCart();
-        renderCart();
-    }
-
-    function openCart() {
-        cartDrawer?.classList.add("active");
-        overlay?.classList.add("active");
-        document.body.style.overflow = "hidden";
-    }
-
-    function closeCart() {
-        cartDrawer?.classList.remove("active");
-        overlay?.classList.remove("active");
-        document.body.style.overflow = "";
-    }
-
-    if (cartItems) {
-        cartItems.addEventListener("click", event => {
-            const button = event.target.closest("button[data-action]");
-            if (!button) return;
-
-            const id = Number(button.dataset.id);
-            const size = button.dataset.size || "One Size";
-            const action = button.dataset.action;
-
-            if (action === "increase") updateQuantity(id, size, 1);
-            if (action === "decrease") updateQuantity(id, size, -1);
-            if (action === "remove") removeItem(id, size);
-        });
-    }
-
-    document.getElementById("headerCart")
-        ?.addEventListener("click", openCart);
-
-    document.getElementById("cartClose")
-        ?.addEventListener("click", closeCart);
-
-    document.getElementById("continueShopping")
-        ?.addEventListener("click", closeCart);
-
-    overlay?.addEventListener("click", closeCart);
-
-    document.getElementById("checkoutButton")
-        ?.addEventListener("click", () => {
-            if (!cart.length) {
-                alert("Your shopping bag is empty.");
-                return;
-            }
-
-            closeCart();
-            window.justmiOpenCheckout?.();
-        });
-
-    window.justmiAddToCart = addToCart;
-    window.justmiOpenCart = openCart;
-    window.justmiCloseCart = closeCart;
-    window.justmiGetCart = () => cart;
-    window.justmiGetSubtotal = getSubtotal;
-    window.justmiClearCart = () => {
-        cart = [];
-        saveCart();
-        renderCart();
-    };
-
-    renderCart();
-
-})();
-/* =====================================================
-   SCRIPT PART 4: CHECKOUT AND WHATSAPP ORDERS
-===================================================== */
-
-(() => {
-    "use strict";
-
-    const money = window.justmiMoney;
-    const cart = window.justmiGetCart;
-
-    const checkoutModal = document.getElementById("checkoutModal");
-    const checkoutForm = document.getElementById("checkoutForm");
-
-    const checkoutItems = document.getElementById("checkoutItems");
-    const checkoutSubtotal = document.getElementById("checkoutSubtotal");
-    const checkoutDelivery = document.getElementById("checkoutDelivery");
-    const checkoutTotal = document.getElementById("checkoutTotal");
-
-    const confirmationModal =
-        document.getElementById("confirmationModal");
-
-    let latestOrderMessage = "";
-    let latestOrderReference = "";
-
-    function openCheckout() {
-        if (!cart || !cart().length) {
-            alert("Please add products to your shopping bag first.");
+        if (change > 0 && totalForProduct >= stock) {
+            alert("You have reached the available stock quantity.");
             return;
         }
 
-        renderCheckout();
-        checkoutModal?.classList.add("active");
-        document.body.style.overflow = "hidden";
+        item.quantity += change;
+
+        if (item.quantity <= 0) {
+            cart = cart.filter(entry => entry !== item);
+        }
+
+        saveStorage(CART_KEY, cart);
+        renderCart();
     }
 
-    function closeCheckout() {
-        checkoutModal?.classList.remove("active");
-        document.body.style.overflow = "";
+    function removeCartItem(productId, size) {
+        cart = cart.filter(item =>
+            !(
+                Number(item.product_id) === Number(productId) &&
+                String(item.size) === String(size)
+            )
+        );
+
+        saveStorage(CART_KEY, cart);
+        renderCart();
     }
 
-    function renderCheckout() {
-        const items = cart();
-        const subtotal = window.justmiGetSubtotal();
+    function renderCart() {
+        const container = $("cartItems");
+        if (!container) return;
 
-        if (checkoutItems) {
-            checkoutItems.innerHTML = items.map(item => `
-                <div class="checkout-item">
+        if ($("cartCount")) {
+            $("cartCount").textContent = getCartCount();
+        }
+
+        if ($("cartItemCount")) {
+            $("cartItemCount").textContent =
+                `${getCartCount()} ${getCartCount() === 1 ? "item" : "items"}`;
+        }
+
+        const subtotal = getCartSubtotal();
+
+        if ($("cartSubtotal")) {
+            $("cartSubtotal").textContent = money(subtotal);
+        }
+
+        if ($("cartTotal")) {
+            $("cartTotal").textContent = money(subtotal);
+        }
+
+        if ($("cartDelivery")) {
+            $("cartDelivery").textContent = "To be confirmed";
+        }
+
+        if (!cart.length) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <h3>Your shopping bag is empty</h3>
+                    <p>Discover something beautiful from our collection.</p>
+                </div>
+            `;
+        } else {
+            container.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <img src="${escapeHTML(item.image)}"
+                        alt="${escapeHTML(item.name)}">
+
+                    <div class="cart-item-info">
+                        <h4>${escapeHTML(item.name)}</h4>
+                        <p>Size: ${escapeHTML(item.size)}</p>
+                        <strong>${money(item.price)}</strong>
+
+                        <div class="cart-quantity">
+                            <button type="button"
+                                data-cart-minus="${item.product_id}"
+                                data-size="${escapeHTML(item.size)}">−</button>
+
+                            <span>${item.quantity}</span>
+
+                            <button type="button"
+                                data-cart-plus="${item.product_id}"
+                                data-size="${escapeHTML(item.size)}">+</button>
+
+                            <button type="button"
+                                class="cart-remove"
+                                data-cart-remove="${item.product_id}"
+                                data-size="${escapeHTML(item.size)}">
+                                Remove
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        renderCheckoutSummary();
+    }
+
+    // ========================================================
+    // CART DRAWER
+    // ========================================================
+
+    function openCart() {
+        $("cartDrawer")?.classList.add("active");
+        $("screenOverlay")?.classList.add("active");
+    }
+
+    function closeCart() {
+        $("cartDrawer")?.classList.remove("active");
+        $("screenOverlay")?.classList.remove("active");
+    }
+
+    $("headerCart")?.addEventListener("click", openCart);
+    $("cartClose")?.addEventListener("click", closeCart);
+    $("screenOverlay")?.addEventListener("click", closeCart);
+
+    $("continueShopping")?.addEventListener("click", closeCart);
+
+    // ========================================================
+    // CHECKOUT SUMMARY
+    // ========================================================
+
+    function renderCheckoutSummary() {
+        const itemsContainer = $("checkoutItems");
+        if (!itemsContainer) return;
+
+        if (!cart.length) {
+            itemsContainer.innerHTML = "<p>Your bag is empty.</p>";
+        } else {
+            itemsContainer.innerHTML = cart.map(item => `
+                <div class="summary-line">
                     <span>
-                        ${item.name} × ${item.quantity}
-                        (Size: ${item.size})
+                        ${escapeHTML(item.name)}
+                        (${escapeHTML(item.size)}) × ${item.quantity}
                     </span>
                     <strong>${money(item.price * item.quantity)}</strong>
                 </div>
             `).join("");
         }
 
-        if (checkoutSubtotal) {
-            checkoutSubtotal.textContent = money(subtotal);
+        const subtotal = getCartSubtotal();
+
+        if ($("checkoutSubtotal")) {
+            $("checkoutSubtotal").textContent = money(subtotal);
         }
 
-        if (checkoutDelivery) {
-            checkoutDelivery.textContent = "To be confirmed";
+        if ($("checkoutTotal")) {
+            $("checkoutTotal").textContent = money(subtotal);
         }
 
-        if (checkoutTotal) {
-            checkoutTotal.textContent = money(subtotal);
+        if ($("checkoutDelivery")) {
+            $("checkoutDelivery").textContent = "To be confirmed";
         }
     }
 
-    function generateReference() {
-        const date = new Date();
-        const datePart = new Intl.DateTimeFormat("en-CA", {
-            timeZone: "Africa/Lagos",
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit"
-        }).format(date).replace(/-/g, "");
+    // ========================================================
+    // CHECKOUT MODAL
+    // ========================================================
 
-        const randomPart = Math.floor(1000 + Math.random() * 9000);
-
-        return `JML-${datePart}-${randomPart}`;
-    }
-
-    function nigeriaDate() {
-        return new Intl.DateTimeFormat("en-NG", {
-            timeZone: "Africa/Lagos",
-            dateStyle: "full"
-        }).format(new Date());
-    }
-
-    function nigeriaTime() {
-        return new Intl.DateTimeFormat("en-NG", {
-            timeZone: "Africa/Lagos",
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12: true
-        }).format(new Date());
-    }
-
-    function handleCheckout(event) {
-        event.preventDefault();
-
-        if (!cart().length) {
+    function openCheckout() {
+        if (!cart.length) {
             alert("Your shopping bag is empty.");
-            closeCheckout();
             return;
         }
 
-        if (!checkoutForm.reportValidity()) return;
+        renderCheckoutSummary();
+        closeCart();
 
-        const name = document.getElementById("customerName").value.trim();
-        const phone = document.getElementById("customerPhone").value.trim();
-        const email = document.getElementById("customerEmail").value.trim();
-        const address = document.getElementById("customerAddress").value.trim();
-        const city = document.getElementById("customerCity").value.trim();
-        const payment = document.getElementById("paymentMethod").value;
-        const note = document.getElementById("customerNote").value.trim();
+        $("checkoutModal")?.classList.add("active");
+        document.body.classList.add("modal-open");
 
-        const items = cart();
-        const subtotal = window.justmiGetSubtotal();
+        const customer = getCustomer();
 
-        const reference = generateReference();
-        const date = nigeriaDate();
-        const time = nigeriaTime();
+        if (customer) {
+            if ($("customerName")) {
+                $("customerName").value =
+                    customer.full_name || customer.name || "";
+            }
 
-        const itemLines = items.map(item =>
-            `• ${item.name} | Size: ${item.size} | Qty: ${item.quantity} | ${money(item.price * item.quantity)}`
-        );
+            if ($("customerPhone")) {
+                $("customerPhone").value = customer.phone || "";
+            }
 
-        latestOrderReference = reference;
-
-        latestOrderMessage = [
-            "HELLO JUSTMI_LUXURIES, I WOULD LIKE TO PLACE AN ORDER.",
-            "",
-            `Order Reference: ${reference}`,
-            `Date: ${date}`,
-            `Time: ${time} (Nigeria time)`,
-            "",
-            "CUSTOMER DETAILS",
-            `Name: ${name}`,
-            `Phone: ${phone}`,
-            `Email: ${email || "Not provided"}`,
-            `Address: ${address}`,
-            `City: ${city}`,
-            "",
-            "ORDER ITEMS",
-            ...itemLines,
-            "",
-            `Subtotal: ${money(subtotal)}`,
-            "Delivery: To be confirmed by the store",
-            `Total before delivery: ${money(subtotal)}`,
-            `Payment preference: ${payment}`,
-            `Additional note: ${note || "None"}`,
-            "",
-            "Please confirm availability, delivery fee and payment instructions."
-        ].join("\n");
-
-        const order = {
-            reference,
-            date,
-            time,
-            customer: { name, phone, email, address, city },
-            payment,
-            note,
-            items,
-            subtotal,
-            status: "Awaiting store confirmation"
-        };
-
-        try {
-            const previousOrders = JSON.parse(
-                localStorage.getItem("justmiOrders") || "[]"
-            );
-
-            const orders = Array.isArray(previousOrders)
-                ? previousOrders
-                : [];
-
-            orders.push(order);
-
-            localStorage.setItem(
-                "justmiOrders",
-                JSON.stringify(orders)
-            );
-        } catch (error) {
-            console.error("Could not save order locally:", error);
+            if ($("customerEmail")) {
+                $("customerEmail").value = customer.email || "";
+            }
         }
-
-        const referenceElement =
-            document.getElementById("orderReference");
-
-        const dateElement = document.getElementById("orderDate");
-        const timeElement = document.getElementById("orderTime");
-
-        if (referenceElement) {
-            referenceElement.textContent = reference;
-        }
-
-        if (dateElement) dateElement.textContent = date;
-        if (timeElement) timeElement.textContent = `${time} WAT`;
-
-        closeCheckout();
-
-        confirmationModal?.classList.add("active");
-        document.body.style.overflow = "hidden";
-
-        window.justmiClearCart();
-        checkoutForm.reset();
     }
 
-    document.getElementById("checkoutClose")
-        ?.addEventListener("click", closeCheckout);
+    function closeCheckout() {
+        $("checkoutModal")?.classList.remove("active");
+        document.body.classList.remove("modal-open");
+    }
 
-    checkoutModal?.addEventListener("click", event => {
-        if (event.target === checkoutModal) closeCheckout();
+    $("checkoutButton")?.addEventListener("click", openCheckout);
+    $("checkoutClose")?.addEventListener("click", closeCheckout);
+
+    // ========================================================
+    // STOCK VALIDATION BEFORE CHECKOUT
+    // ========================================================
+
+    function validateCartStock() {
+        for (const item of cart) {
+            const product = getProduct(item.product_id);
+
+            if (!product) {
+                return `${item.name} is no longer available.`;
+            }
+
+            if (product.stock <= 0) {
+                return `${product.name} is out of stock.`;
+            }
+
+            if (getCartQuantity(product.id) > product.stock) {
+                return `There is not enough stock for ${product.name}.`;
+            }
+        }
+
+        return "";
+    }
+
+    // ========================================================
+    // SUBMIT ORDER
+    // ========================================================
+
+    $("checkoutForm")?.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        if (isSubmittingOrder) return;
+
+        if (!cart.length) {
+            alert("Your shopping bag is empty.");
+            return;
+        }
+
+        const stockError = validateCartStock();
+
+        if (stockError) {
+            alert(stockError);
+            await loadProducts();
+            return;
+        }
+
+        const name = $("customerName")?.value.trim() || "";
+        const phone = $("customerPhone")?.value.trim() || "";
+        const email = $("customerEmail")?.value.trim() || "";
+        const address = $("customerAddress")?.value.trim() || "";
+        const city = $("customerCity")?.value.trim() || "";
+        const payment = $("paymentMethod")?.value || "";
+        const note = $("customerNote")?.value.trim() || "";
+
+        if (!name || !phone || !address || !city || !payment) {
+            alert("Please complete all required checkout fields.");
+            return;
+        }
+
+        const submitButton =
+            $("checkoutForm").querySelector('[type="submit"]');
+
+        const originalButtonText =
+            submitButton?.textContent || "Confirm Order";
+
+        isSubmittingOrder = true;
+
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = "Submitting Order...";
+        }
+
+        try {
+            const payload = {
+                customer_name: name,
+                customer_phone: phone,
+                customer_email: email,
+                delivery_address: address,
+                city: city,
+                payment_method: payment,
+                customer_note: note,
+
+                // IMPORTANT: Preserve each product size.
+                items: cart.map(item => ({
+                    product_id: Number(item.product_id),
+                    quantity: Number(item.quantity),
+                    size: String(item.size || "One Size")
+                }))
+            };
+
+            const data = await apiRequest(ORDERS_API, {
+                method: "POST",
+                headers: customerHeaders(),
+                body: JSON.stringify(payload)
+            });
+
+            const order = data.order || data.data || data;
+
+            const reference =
+                order.order_number ||
+                order.order_reference ||
+                order.reference ||
+                order.orderNumber;
+
+            if (!reference) {
+                throw new Error(
+                    "The server did not return an order reference. Please check the orders section before trying again."
+                );
+            }
+
+            const orderDate =
+                order.created_at || order.order_date || new Date().toISOString();
+
+            selectedOrder = {
+                reference,
+                date: orderDate,
+                name,
+                phone,
+                email,
+                address,
+                city,
+                payment,
+                note,
+                subtotal: getCartSubtotal(),
+                items: cart.map(item => ({ ...item }))
+            };
+
+            const savedOrders = loadStorage(ORDERS_KEY, []);
+            savedOrders.push(selectedOrder);
+            saveStorage(ORDERS_KEY, savedOrders);
+
+            if ($("orderReference")) {
+                $("orderReference").textContent = reference;
+            }
+
+            if ($("orderDate")) {
+                $("orderDate").textContent = formatDate(orderDate);
+            }
+
+            if ($("orderTime")) {
+                $("orderTime").textContent = formatTime(orderDate);
+            }
+
+            cart = [];
+            saveStorage(CART_KEY, cart);
+            renderCart();
+
+            closeCheckout();
+
+            $("confirmationModal")?.classList.add("active");
+            document.body.classList.add("modal-open");
+
+            // Refresh product stock from the server.
+            loadProducts();
+
+        } catch (error) {
+            console.error("Checkout error:", error);
+
+            alert(
+                `We could not submit your order.\n\n${error.message}\n\nPlease check your connection and try again.`
+            );
+
+        } finally {
+            isSubmittingOrder = false;
+
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent = originalButtonText;
+            }
+        }
     });
 
-    checkoutForm?.addEventListener("submit", handleCheckout);
+    // ========================================================
+    // WHATSAPP ORDER CONFIRMATION
+    // ========================================================
 
-    document.getElementById("sendOrderWhatsApp")
-        ?.addEventListener("click", () => {
-            if (!latestOrderMessage) return;
+    $("sendOrderWhatsApp")?.addEventListener("click", () => {
+        if (!selectedOrder) return;
 
-            const url =
-                `https://wa.me/${window.justmiWhatsApp}?text=${encodeURIComponent(latestOrderMessage)}`;
+        const order = selectedOrder;
 
-            window.open(url, "_blank", "noopener,noreferrer");
+        const lines = [
+            "*NEW JUSTMI_LUXURIES ORDER*",
+            "",
+            `Order Reference: ${order.reference}`,
+            `Customer: ${order.name}`,
+            `Phone: ${order.phone}`,
+            `Email: ${order.email || "Not provided"}`,
+            `Address: ${order.address}`,
+            `City: ${order.city}`,
+            `Payment Preference: ${order.payment}`,
+            "",
+            "*ORDER ITEMS*"
+        ];
+
+        order.items.forEach(item => {
+            lines.push(
+                `${item.name} | Size: ${item.size} | Qty: ${item.quantity} | ${money(item.price * item.quantity)}`
+            );
         });
 
-    document.getElementById("finishOrder")
-        ?.addEventListener("click", () => {
-            confirmationModal?.classList.remove("active");
-            document.body.style.overflow = "";
-        });
+        lines.push(
+            "",
+            `Subtotal: ${money(order.subtotal)}`,
+            "Delivery: To be confirmed",
+            "",
+            "Please confirm this order and advise on delivery."
+        );
 
-    window.justmiOpenCheckout = openCheckout;
+        const url =
+            `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
 
-})();
-/* =====================================================
-   SCRIPT PART 5: EXPERIENCES, NAVIGATION AND FINAL SETUP
-===================================================== */
+        window.open(url, "_blank", "noopener,noreferrer");
+    });
 
-(() => {
-    "use strict";
+    $("finishOrder")?.addEventListener("click", () => {
+        $("confirmationModal")?.classList.remove("active");
+        document.body.classList.remove("modal-open");
 
-    const testimonialGrid = document.getElementById("testimonialGrid");
-    const testimonialForm = document.getElementById("testimonialForm");
+        selectedOrder = null;
+    });
 
-    function escapeHTML(value) {
-        return String(value).replace(/[&<>"']/g, character => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        })[character]);
+    // ========================================================
+    // ORDER TRACKING
+    // ========================================================
+
+    const TRACKING_STAGES = [
+        "Pending",
+        "Confirmed",
+        "Processing",
+        "Shipped",
+        "Delivered"
+    ];
+
+    function normalizeStatus(status) {
+        return normalizeText(status)
+            .replace(/_/g, " ")
+            .replace(/-/g, " ");
     }
 
-    function getExperiences() {
+    function renderTrackingProgress(status) {
+        const container = $("trackingProgressSteps");
+        if (!container) return;
+
+        const current = normalizeStatus(status);
+
+        const aliases = {
+            "pending confirmation": "pending",
+            "confirmed": "confirmed",
+            "processing": "processing",
+            "shipped": "shipped",
+            "in transit": "shipped",
+            "delivered": "delivered"
+        };
+
+        const currentStage = aliases[current] || current;
+        const currentIndex = TRACKING_STAGES.findIndex(
+            stage => normalizeStatus(stage) === currentStage
+        );
+
+        container.innerHTML = TRACKING_STAGES.map((stage, index) => {
+            const completed = currentIndex >= 0 && index <= currentIndex;
+
+            return `
+                <div class="tracking-step ${completed ? "completed" : ""}">
+                    <span class="tracking-step-icon">
+                        ${completed ? "✓" : index + 1}
+                    </span>
+                    <span>${stage}</span>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function renderTrackingHistory(history) {
+        const container = $("trackingHistory");
+        if (!container) return;
+
+        if (!Array.isArray(history) || !history.length) {
+            container.innerHTML =
+                "<p>No additional order updates yet.</p>";
+            return;
+        }
+
+        container.innerHTML = history.map(entry => `
+            <div class="tracking-history-item">
+                <strong>${escapeHTML(
+                    entry.status || entry.order_status || "Order update"
+                )}</strong>
+                <p>${escapeHTML(entry.note || entry.description || "")}</p>
+                <small>${escapeHTML(formatDate(entry.created_at || entry.updated_at))}</small>
+            </div>
+        `).join("");
+    }
+
+    function renderTrackingItems(items) {
+        const container = $("trackingExtra");
+        if (!container) return;
+
+        if (!Array.isArray(items) || !items.length) {
+            container.innerHTML = "";
+            return;
+        }
+
+        container.innerHTML = `
+            <h4>Items In This Order</h4>
+            ${items.map(item => `
+                <div class="summary-line">
+                    <span>
+                        ${escapeHTML(item.product_name || item.name || "Product")}
+                        ${item.size ? ` — Size ${escapeHTML(item.size)}` : ""}
+                        × ${Number(item.quantity || 1)}
+                    </span>
+                    <strong>${money(item.subtotal || item.unit_price || 0)}</strong>
+                </div>
+            `).join("")}
+        `;
+    }
+
+    $("orderTrackingForm")?.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const reference =
+            $("trackingOrderNumber")?.value.trim() || "";
+
+        const phone =
+            $("trackingPhone")?.value.trim() || "";
+
+        const message = $("trackingMessage");
+        const button = $("trackOrderButton");
+
+        if (!reference || !phone) {
+            showMessage(
+                message,
+                "Enter your order reference and checkout phone number."
+            );
+            return;
+        }
+
+        if (button) {
+            button.disabled = true;
+            button.textContent = "Searching...";
+        }
+
+        showMessage(message, "Looking up your order...");
+
+        if ($("trackingResult")) {
+            $("trackingResult").hidden = true;
+        }
+
         try {
-            const saved = JSON.parse(
-                localStorage.getItem("justmiExperiences") || "[]"
+            const data = await apiRequest(`${ORDERS_API}/track`, {
+                method: "POST",
+                body: JSON.stringify({
+                    order_number: reference,
+                    order_reference: reference,
+                    phone: phone,
+                    customer_phone: phone
+                })
+            });
+
+            const order = data.order || data.data || data;
+
+            if ($("trackingResultTitle")) {
+                $("trackingResultTitle").textContent =
+                    "Your Order Details";
+            }
+
+            if ($("trackingResultReference")) {
+                $("trackingResultReference").textContent =
+                    order.order_number || order.order_reference || reference;
+            }
+
+            if ($("trackingStatus")) {
+                $("trackingStatus").textContent =
+                    order.order_status || order.status || "Pending";
+            }
+
+            if ($("trackingPaymentStatus")) {
+                $("trackingPaymentStatus").textContent =
+                    order.payment_status || "Awaiting confirmation";
+            }
+
+            if ($("trackingTotal")) {
+                $("trackingTotal").textContent =
+                    money(order.total_amount || order.total || 0);
+            }
+
+            if ($("trackingDate")) {
+                $("trackingDate").textContent =
+                    formatDate(order.created_at || order.order_date);
+            }
+
+            renderTrackingProgress(
+                order.order_status || order.status || "Pending"
             );
 
-            return Array.isArray(saved) ? saved : [];
+            renderTrackingItems(order.items || order.order_items || []);
+
+            renderTrackingHistory(
+                order.history || order.status_history || []
+            );
+
+            $("trackingResult").hidden = false;
+
+            showMessage(message, "Order found successfully.");
+
         } catch (error) {
-            return [];
+            console.error("Order tracking error:", error);
+
+            showMessage(
+                message,
+                error.message || "We could not find this order. Check your reference and phone number."
+            );
+        } finally {
+            if (button) {
+                button.disabled = false;
+                button.textContent = "Track My Order";
+            }
         }
-    }
+    });
 
-    function renderExperiences() {
-        if (!testimonialGrid) return;
+    // ========================================================
+    // CUSTOMER TESTIMONIALS
+    // ========================================================
 
-        const experiences = getExperiences();
+    function renderTestimonials(list) {
+        const grid = $("testimonialGrid");
+        if (!grid) return;
 
-        if (!experiences.length) {
-            testimonialGrid.innerHTML = `
+        if (!Array.isArray(list) || !list.length) {
+            grid.innerHTML = `
                 <div class="empty-state">
-                    <h3>Your experience matters to us.</h3>
-                    <p>Be among the first customers to share an experience.</p>
+                    <p>Be the first to share your JUSTMI experience.</p>
                 </div>
             `;
             return;
         }
 
-        testimonialGrid.innerHTML = experiences.map(experience => `
-            <article class="testimonial-card">
-                <div class="testimonial-stars">
-                    ${"★".repeat(experience.rating)}
-                    ${"☆".repeat(5 - experience.rating)}
-                </div>
+        grid.innerHTML = list.map(item => {
+            const rating = Math.min(
+                5,
+                Math.max(1, Number(item.rating) || 5)
+            );
 
-                <p>${escapeHTML(experience.message)}</p>
-
-                <h3>${escapeHTML(experience.name)}</h3>
-            </article>
-        `).join("");
+            return `
+                <article class="testimonial-card">
+                    <div class="testimonial-stars">
+                        ${"★".repeat(rating)}${"☆".repeat(5 - rating)}
+                    </div>
+                    <p>${escapeHTML(item.message || item.review || "")}</p>
+                    <h4>${escapeHTML(item.customer_name || item.name || "JUSTMI Customer")}</h4>
+                </article>
+            `;
+        }).join("");
     }
 
-    if (testimonialForm) {
-        testimonialForm.addEventListener("submit", event => {
-            event.preventDefault();
+    async function loadTestimonials() {
+        try {
+            const data = await apiRequest(TESTIMONIALS_API);
 
-            const nameInput = testimonialForm.querySelector("input");
-            const ratingInput = testimonialForm.querySelector("select");
-            const messageInput = testimonialForm.querySelector("textarea");
+            const list = Array.isArray(data)
+                ? data
+                : data.testimonials || data.data || [];
 
-            const name = nameInput?.value.trim();
-            const rating = Number(ratingInput?.value);
-            const message = messageInput?.value.trim();
+            renderTestimonials(list);
 
-            if (!name || !message || rating < 1 || rating > 5) {
-                alert("Please complete all experience fields.");
-                return;
+        } catch (error) {
+            console.error("Testimonials loading error:", error);
+
+            if ($("testimonialGrid")) {
+                $("testimonialGrid").innerHTML = `
+                    <div class="empty-state">
+                        <p>Customer experiences will appear here.</p>
+                    </div>
+                `;
             }
-
-            const experiences = getExperiences();
-
-            experiences.unshift({
-                name,
-                rating,
-                message,
-                date: new Date().toISOString()
-            });
-
-            try {
-                localStorage.setItem(
-                    "justmiExperiences",
-                    JSON.stringify(experiences)
-                );
-
-                testimonialForm.reset();
-                renderExperiences();
-
-                alert("Thank you for sharing your experience!");
-            } catch (error) {
-                alert("We could not save your experience. Please try again.");
-            }
-        });
+        }
     }
 
-    renderExperiences();
+    $("testimonialForm")?.addEventListener("submit", async event => {
+        event.preventDefault();
 
+        const name = $("testimonialName")?.value.trim() || "";
+        const rating = Number($("testimonialRating")?.value || 5);
+        const message = $("testimonialMessage")?.value.trim() || "";
 
-    /* MOBILE NAVIGATION */
-
-    const menuToggle = document.getElementById("menuToggle");
-    const mobileMenu = document.getElementById("mobileMenu");
-
-    function closeMobileMenu() {
-        mobileMenu?.classList.remove("active");
-
-        if (mobileMenu) {
-            mobileMenu.style.display = "none";
+        if (!name || !message) {
+            alert("Please enter your name and experience.");
+            return;
         }
 
-        menuToggle?.setAttribute("aria-expanded", "false");
-    }
+        const button =
+            $("testimonialForm").querySelector('[type="submit"]');
 
-    if (mobileMenu) {
-        mobileMenu.style.display = "none";
-    }
+        const originalText =
+            button?.textContent || "Submit Experience";
 
-    if (menuToggle && mobileMenu) {
-        menuToggle.setAttribute("aria-expanded", "false");
+        if (button) {
+            button.disabled = true;
+            button.textContent = "Submitting...";
+        }
 
-        menuToggle.addEventListener("click", () => {
-            const isOpen = mobileMenu.classList.toggle("active");
+        try {
+            await apiRequest(TESTIMONIALS_API, {
+                method: "POST",
+                body: JSON.stringify({
+                    customer_name: name,
+                    name,
+                    rating,
+                    message
+                })
+            });
 
-            mobileMenu.style.display = isOpen ? "flex" : "none";
+            $("testimonialForm").reset();
 
-            menuToggle.setAttribute(
-                "aria-expanded",
-                String(isOpen)
+            alert(
+                "Thank you for sharing your experience with JUSTMI_LUXURIES."
             );
+
+            loadTestimonials();
+
+        } catch (error) {
+            console.error("Testimonial submission error:", error);
+            alert(error.message || "Your experience could not be submitted.");
+        } finally {
+            if (button) {
+                button.disabled = false;
+                button.textContent = originalText;
+            }
+        }
+    });
+
+    // ========================================================
+    // MOBILE NAVIGATION
+    // ========================================================
+
+    const menuToggle = $("menuToggle");
+    const mobileMenu = $("mobileMenu");
+
+    menuToggle?.addEventListener("click", () => {
+        const isOpen = mobileMenu?.classList.toggle("active");
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(Boolean(isOpen))
+        );
+    });
+
+    mobileMenu?.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            mobileMenu.classList.remove("active");
+            menuToggle?.setAttribute("aria-expanded", "false");
         });
+    });
 
-        mobileMenu.querySelectorAll("a").forEach(link => {
-            link.addEventListener("click", closeMobileMenu);
-        });
-    }
+    // ========================================================
+    // GLOBAL PRODUCT / CART BUTTON EVENTS
+    // ========================================================
 
+    document.addEventListener("click", event => {
+        const viewButton = event.target.closest("[data-view-product]");
 
-    /* FOOTER YEAR */
+        if (viewButton) {
+            openProductModal(viewButton.dataset.viewProduct);
+            return;
+        }
 
-    const yearElement = document.getElementById("currentYear");
+        const wishlistButton = event.target.closest("[data-wishlist]");
 
-    if (yearElement) {
-        yearElement.textContent = new Date().getFullYear();
-    }
+        if (wishlistButton) {
+            toggleWishlist(wishlistButton.dataset.wishlist);
+            return;
+        }
 
+        const minusButton = event.target.closest("[data-cart-minus]");
 
-    /* KEYBOARD AND WINDOW CONTROLS */
+        if (minusButton) {
+            changeCartQuantity(
+                minusButton.dataset.cartMinus,
+                minusButton.dataset.size,
+                -1
+            );
+            return;
+        }
+
+        const plusButton = event.target.closest("[data-cart-plus]");
+
+        if (plusButton) {
+            changeCartQuantity(
+                plusButton.dataset.cartPlus,
+                plusButton.dataset.size,
+                1
+            );
+            return;
+        }
+
+        const removeButton = event.target.closest("[data-cart-remove]");
+
+        if (removeButton) {
+            removeCartItem(
+                removeButton.dataset.cartRemove,
+                removeButton.dataset.size
+            );
+        }
+    });
+
+    // ========================================================
+    // CLOSE MODALS WITH ESCAPE
+    // ========================================================
 
     document.addEventListener("keydown", event => {
         if (event.key !== "Escape") return;
 
-        document.querySelectorAll(".modal.active").forEach(modal => {
-            modal.classList.remove("active");
-        });
+        closeProductModal();
+        closeCheckout();
+        closeCart();
 
-        window.justmiCloseCart?.();
-        closeMobileMenu();
+        $("confirmationModal")?.classList.remove("active");
+        $("accountModal")?.classList.remove("active");
 
-        document.body.style.overflow = "";
+        document.body.classList.remove("modal-open");
     });
 
-    window.addEventListener("resize", () => {
-        if (window.innerWidth > 700) {
-            closeMobileMenu();
-        }
-    });
+    // ========================================================
+    // INITIALIZE STOREFRONT
+    // ========================================================
 
+    renderCart();
+    renderWishlist();
+
+    loadProducts();
+    loadTestimonials();
+
+    console.log("JUSTMI_LUXURIES storefront initialized.");
 })();
