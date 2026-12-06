@@ -2,7 +2,7 @@
 /* ============================================================
    JUSTMI LUXURIES — COMPLETE ADMIN DASHBOARD SCRIPT
    Dashboard: admin/dashboard.html
-   Backend:   http://localhost:5000
+   Backend:   https://justmi-luxuries-backend.onrender.com
    Currency:  Nigerian Naira (NGN)
    Timezone:  Africa/Lagos
 
@@ -15,7 +15,7 @@
 (() => {
     "use strict";
 
-    const API_BASE = "http://localhost:5000";
+    const API_BASE = "https://justmi-luxuries-backend.onrender.com";
     const TOKEN_KEY = "justmi_admin_token";
     const ADMIN_KEY = "justmi_admin";
     const TIME_ZONE = "Africa/Lagos";
@@ -183,7 +183,7 @@
             console.error("Backend connection error:", error);
 
             throw new Error(
-                "Cannot connect to the backend. Make sure your backend server is running on port 5000."
+                "Cannot connect to the live backend. Please check your internet connection and try again."
             );
         }
 
